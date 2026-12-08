@@ -27,7 +27,10 @@ function initAlphabet(root) {
     none: 'No letters found yet. Type or paste some text above.',
   };
 
+  const clearBtn = root.querySelector('[data-clear]');
+
   function update() {
+    clearBtn.hidden = input.value === '';
     const a = analyze(input.value);
     verdict.textContent = labels[a.style];
     stats.replaceChildren(
@@ -56,7 +59,10 @@ function initCounter(root) {
   const stats = root.querySelector('[data-stats]');
   const findResult = root.querySelector('[data-find-result]');
 
+  const clearBtn = root.querySelector('[data-clear]');
+
   function update() {
+    clearBtn.hidden = input.value === '' && find.value === '';
     const a = analyze(input.value);
     stats.replaceChildren(
       card('Characters', a.chars, 'stat-neutral'),
