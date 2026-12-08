@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RelatedTools from '../components/RelatedTools.astro';
 import { breadcrumbLd, faqLd, webAppLd } from '../lib/seo';
 
 const title = 'Alphabet Case Checker – Count Capital and Small Letters';
@@ -36,12 +37,24 @@ const faqs = [
       <div class="stats" data-stats></div>
     </section>
 
+    <section class="section prose" aria-labelledby="alpha-how">
+      <h2 id="alpha-how">How to count capital and small letters</h2>
+      <ol>
+        <li>Type or paste your text into the box.</li>
+        <li>Read the verdict line and the cards: they show how many capital letters, small letters, digits, spaces and symbols the text has.</li>
+        <li>Use the letter-by-letter breakdown to see how often each letter appears.</li>
+      </ol>
+      <h2>How it works</h2>
+      <p>The tool reads your text one character at a time and checks whether each letter is uppercase or lowercase using your browser's Unicode rules. Digits, spaces and symbols are counted separately. It all happens on your device as you type, so nothing is uploaded.</p>
+    </section>
+
     <section class="section prose" aria-labelledby="alpha-faq">
       <h2 id="alpha-faq">Alphabet Checker FAQ</h2>
       <div class="faq">
         {faqs.map((f) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}
       </div>
     </section>
+    <RelatedTools current="/alphabet-checker" />
   </div>
 </BaseLayout>
 

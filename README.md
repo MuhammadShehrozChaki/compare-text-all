@@ -18,7 +18,7 @@ python3 scripts/e2e-tools.py
 
 | What | Where |
 | --- | --- |
-| Domain (canonical URLs, sitemap, robots, Open Graph) | `SITE_URL` env var. On Vercel the production domain is detected automatically. Until set, `https://your-domain.example` is used. |
+| Domain (canonical URLs, sitemap, robots, Open Graph) | `SITE_URL` env var only (e.g. `https://www.yourdomain.com`). If it is unset, invalid, a `*.vercel.app`/localhost address, or the build is a Vercel Preview, every page is `noindex`, no canonical URLs are written and `sitemap.xml` is empty. |
 | Contact email (placeholder) | `CONTACT_EMAIL` in `src/config.ts` |
 | AdSense (optional, off by default) | `PUBLIC_ADSENSE_CLIENT` and `PUBLIC_ADSENSE_SLOT` env vars. Nothing renders until both are set. Update the Privacy Policy if you add other ad or analytics services. |
 
@@ -53,7 +53,7 @@ tests/diff.test.js, tests/count.test.js
 
 1. Push the project to GitHub, GitLab or Bitbucket.
 2. In Vercel choose **Add New > Project**, import the repo. Framework preset: Astro (build `npm run build`, output `dist`).
-3. Add your custom domain under **Settings > Domains**. Optionally set `SITE_URL=https://www.yourdomain.com` under **Settings > Environment Variables**, then redeploy so canonical URLs and the sitemap use it.
+3. Add your custom domain under **Settings > Domains**. Add `SITE_URL=https://www.yourdomain.com` (your exact primary domain, https, no trailing slash) under **Settings > Environment Variables**, enabled for **Production** only, then redeploy. Until you do, the site stays noindex on the temporary vercel.app address.
 4. `vercel.json` already sets clean URLs (no trailing slash) and cache headers.
 
 ## Connect Google Search Console

@@ -10,7 +10,9 @@ export const CONTACT_EMAIL = 'contact@your-domain.example';
 // While empty, no ad script is loaded and no ad containers are rendered.
 export const ADSENSE_CLIENT: string = import.meta.env.PUBLIC_ADSENSE_CLIENT || '';
 
-export const SITE_URL: string = (import.meta.env.SITE || 'https://your-domain.example').replace(/\/+$/, '');
+// Production origin from astro.config.mjs (SITE_URL env var). Empty when no valid domain is configured.
+export const SITE_URL: string = String(import.meta.env.SITE || '').replace(/\/+$/, '');
+export const SITE_CONFIGURED: boolean = SITE_URL !== '';
 
 export const NAV = [
   { label: 'Home', href: '/' },
@@ -26,5 +28,6 @@ export const NAV = [
 export function absUrl(path: string): string {
   if (/^https?:\/\//.test(path)) return path;
   const p = path === '/' ? '/' : path.replace(/\/+$/, '');
-  return SITE_URL + (p.startsWith('/') ? p : '/' + p);
+  const rel = p.startsWith('/') ? p : '/' + p;
+  return SITE_URL ? SITE_URL + rel : rel;
 }

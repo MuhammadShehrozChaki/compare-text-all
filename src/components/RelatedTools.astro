@@ -1,0 +1,22 @@
+---
+interface Props { current: string }
+const { current } = Astro.props;
+const tools = [
+  { href: '/', name: 'Text Compare', desc: 'Find added, removed and changed words and lines between two texts.' },
+  { href: '/code-compare', name: 'Code Compare', desc: 'Compare two versions of code or JSON with line and word highlighting.' },
+  { href: '/alphabet-checker', name: 'Alphabet Checker', desc: 'Count capital and small letters in any text.' },
+  { href: '/counter-checker', name: 'Counter Checker', desc: 'Count characters, words, lines and how often a number or character appears.' },
+].filter((t) => t.href !== current);
+---
+
+<section class="section" aria-labelledby="related-title">
+  <h2 id="related-title" class="section-title">More free tools</h2>
+  <div class="cards">
+    {tools.map((t) => (
+      <div class="card">
+        <h3><a href={t.href}>{t.name}</a></h3>
+        <p>{t.desc}</p>
+      </div>
+    ))}
+  </div>
+</section>
