@@ -1,0 +1,122 @@
+---
+import { LANGUAGES } from '../lib/samples.js';
+interface Props {
+  mode: 'text' | 'code';
+}
+const { mode } = Astro.props;
+const isCode = mode === 'code';
+const origHint = isCode ? 'Paste or type the original code' : 'Paste or type original content';
+const modHint = isCode ? 'Paste or type the changed code' : 'Paste or type updated content';
+---
+
+<section class="tool" id="tool" data-comparer data-mode={mode} aria-label={isCode ? 'Code comparison tool' : 'Text comparison tool'}>
+  <div class="editors">
+    <div class="panel panel-orig">
+      <div class="panel-head">
+        <label for={`${mode}-original`} class="panel-title">{isCode ? 'Original Code' : 'Original Text'}</label>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="clear-original">Clear</button>
+      </div>
+      <textarea
+        id={`${mode}-original`}
+        data-input="original"
+        class:list={['editor', { 'editor-code': isCode }]}
+        placeholder={origHint}
+        spellcheck={isCode ? 'false' : 'true'}
+        autocapitalize="off"
+        autocomplete="off"
+        wrap={isCode ? 'off' : 'soft'}></textarea>
+      <p class="panel-count" data-count="original" aria-live="off">0 lines · 0 words · 0 chars</p>
+    </div>
+    <div class="panel panel-new">
+      <div class="panel-head">
+        <label for={`${mode}-modified`} class="panel-title">{isCode ? 'Changed Code' : 'Changed Text'}</label>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="clear-modified">Clear</button>
+      </div>
+      <textarea
+        id={`${mode}-modified`}
+        data-input="modified"
+        class:list={['editor', { 'editor-code': isCode }]}
+        placeholder={modHint}
+        spellcheck={isCode ? 'false' : 'true'}
+        autocapitalize="off"
+        autocomplete="off"
+        wrap={isCode ? 'off' : 'soft'}></textarea>
+      <p class="panel-count" data-count="modified" aria-live="off">0 lines · 0 words · 0 chars</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn btn-primary" data-action="compare" title="Compare (Ctrl/Cmd + Enter)">Compare</button>
+    <button type="button" class="btn" data-action="swap">Swap Text</button>
+    <button type="button" class="btn" data-action="clear-all">Clear All</button>
+  </div>
+
+  <fieldset class="options">
+    <legend>Options</legend>
+    {
+      isCode && (
+        <div class="opt-field">
+          <label for="code-language">Language</label>
+          <select id="code-language" data-opt="language">
+            {LANGUAGES.map(([value, label]) => (
+              <option value={value}>{label}</option>
+            ))}
+          </select>
+        </div>
+      )
+    }
+    <div class="opt-field">
+      <label for={`${mode}-level`}>Compare by</label>
+      <select id={`${mode}-level`} data-opt="level">
+        <option value="word" selected>Word (highlight changed words)</option>
+        <option value="char">Character (highlight changed characters)</option>
+        <option value="line">Line only (no inline highlights)</option>
+      </select>
+    </div>
+    {
+      !isCode && (
+        <>
+          <label class="check"><input type="checkbox" data-opt="ignoreWhitespace" /> Ignore whitespace</label>
+          <label class="check"><input type="checkbox" data-opt="ignoreCase" /> Ignore capitalization</label>
+        </>
+      )
+    }
+    <label class="check"><input type="checkbox" data-opt="ignoreBlankLines" /> Ignore blank lines</label>
+    {
+      isCode && (
+        <div class="json-opts" data-json-opts hidden>
+          <label class="check"><input type="checkbox" data-opt="jsonPretty" checked /> Pretty-print JSON first</label>
+          <label class="check"><input type="checkbox" data-opt="jsonSort" /> Sort JSON keys</label>
+        </div>
+      )
+    }
+  </fieldset>
+
+  <p class="sr-only" role="status" data-live></p>
+  <div data-notice hidden></div>
+
+  <section class="result" data-result hidden aria-labelledby={`${mode}-result-title`}>
+    <div class="result-head">
+      <h2 id={`${mode}-result-title`} tabindex="-1" data-result-heading>Comparison Results</h2>
+      <div class="result-tools">
+        <div class="seg" role="group" aria-label="Result view">
+          <button type="button" class="seg-btn is-active" data-view="side" aria-pressed="true">Side-by-side</button>
+          <button type="button" class="seg-btn" data-view="unified" aria-pressed="false">Unified</button>
+        </div>
+        <button type="button" class="btn btn-sm" data-action="copy" data-needs-result>Copy Results</button>
+      </div>
+    </div>
+    <p class="summary" data-summary></p>
+    <div class="stats" data-stats></div>
+    <ul class="legend">
+      <li><i class="sw sw-add"></i> <strong>Green</strong> = new text, only in the Changed box</li>
+      <li><i class="sw sw-del"></i> <strong>Red</strong> = old text, only in the Original box</li>
+      <li><i class="sw sw-eq"></i> <strong>White</strong> = same in both</li>
+    </ul>
+    <div class="result-body" data-result-body></div>
+  </section>
+</section>
+
+<script>
+  import '../scripts/comparer.js';
+</script>

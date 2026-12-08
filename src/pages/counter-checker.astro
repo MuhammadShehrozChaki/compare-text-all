@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { breadcrumbLd, faqLd, webAppLd } from '../lib/seo';
+
+const title = 'Character Counter – Count Characters and Numbers in Any Text';
+const description = 'Count the characters in any text, with and without spaces, or count how many times a number or character appears. Free and instant.';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Counter Checker', href: '/counter-checker' },
+];
+const faqs = [
+  { question: 'What can the Counter Checker count?', answer: 'It counts the characters in your text, with and without spaces. You can also enter any number, character or word to count how many times it appears.' },
+  { question: 'Are spaces counted as characters?', answer: 'Yes in the Characters total. The Characters (no spaces) box shows the count without spaces.' },
+  { question: 'Is my text uploaded?', answer: 'No. Everything is counted in your browser and your text is not sent to a server.' },
+];
+---
+
+<BaseLayout title={title} description={description} path="/counter-checker" jsonLd={[breadcrumbLd(crumbs), webAppLd({ name: 'Counter Checker', path: '/counter-checker', description }), faqLd(faqs)]}>
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+    <section class="hero">
+      <h1>Counter Checker – Count Characters and Numbers</h1>
+      <p class="hero-desc">Type or paste any text or numbers to see the count instantly.</p>
+    </section>
+
+    <section class="tool" data-tool="counter" aria-label="Counter checker">
+      <div class="panel">
+        <div class="panel-head">
+          <label for="counter-input" class="panel-title">Your Text or Numbers</label>
+          <button type="button" class="btn btn-ghost btn-sm" data-clear>Clear</button>
+        </div>
+        <textarea id="counter-input" class="editor" data-input placeholder="Type or paste any text or numbers here" spellcheck="false" autocomplete="off"></textarea>
+      </div>
+
+      <div class="stats" data-stats></div>
+
+      <div class="find-box">
+        <label for="counter-find" class="panel-title">Count a specific number or character</label>
+        <div class="find-row">
+          <input id="counter-find" class="find-input" type="text" data-find placeholder="e.g. 7 or a or hello" autocomplete="off" spellcheck="false" />
+          <label class="check"><input type="checkbox" data-match-case /> Match case</label>
+        </div>
+        <p class="find-result" data-find-result aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section prose" aria-labelledby="counter-faq">
+      <h2 id="counter-faq">Counter Checker FAQ</h2>
+      <div class="faq">
+        {faqs.map((f) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/tools.js';
+</script>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { breadcrumbLd, faqLd, webAppLd } from '../lib/seo';
+
+const title = 'Alphabet Case Checker – Count Capital and Small Letters';
+const description = 'Count capital (uppercase) and small (lowercase) letters in any text. See the totals and a letter-by-letter breakdown instantly, free in your browser.';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Alphabet Checker', href: '/alphabet-checker' },
+];
+const faqs = [
+  { question: 'What does the Alphabet Checker count?', answer: 'It counts capital letters (A–Z) and small letters (a–z) in the text you enter, plus digits, spaces and symbols.' },
+  { question: 'Is my text uploaded?', answer: 'No. The counting happens in your browser and your text is not sent to a server.' },
+  { question: 'Does it work with letters from other languages?', answer: 'Yes. Capital and small letters from other alphabets are included in the totals.' },
+];
+---
+
+<BaseLayout title={title} description={description} path="/alphabet-checker" jsonLd={[breadcrumbLd(crumbs), webAppLd({ name: 'Alphabet Case Checker', path: '/alphabet-checker', description }), faqLd(faqs)]}>
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+    <section class="hero">
+      <h1>Alphabet Checker – Count Capital and Small Letters</h1>
+      <p class="hero-desc">Type or paste any text to see how many capital and small letters it contains.</p>
+    </section>
+
+    <section class="tool" data-tool="alphabet" aria-label="Alphabet case checker">
+      <div class="panel">
+        <div class="panel-head">
+          <label for="alpha-input" class="panel-title">Your Text</label>
+          <button type="button" class="btn btn-ghost btn-sm" data-clear>Clear</button>
+        </div>
+        <textarea id="alpha-input" class="editor" data-input placeholder="Type or paste your text here, for example: Hello World" spellcheck="false" autocomplete="off"></textarea>
+      </div>
+      <p class="summary verdict" data-verdict></p>
+      <div class="stats" data-stats></div>
+    </section>
+
+    <section class="section prose" aria-labelledby="alpha-faq">
+      <h2 id="alpha-faq">Alphabet Checker FAQ</h2>
+      <div class="faq">
+        {faqs.map((f) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/tools.js';
+</script>

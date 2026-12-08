@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { breadcrumbLd } from '../lib/seo';
+import { ADSENSE_CLIENT, CONTACT_EMAIL } from '../config';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Privacy Policy', href: '/privacy-policy' },
+];
+---
+
+<BaseLayout
+  title="Privacy Policy – Compare Text"
+  description="How Compare Text handles your data: text comparisons run locally in your browser and are not uploaded to a server."
+  path="/privacy-policy"
+  jsonLd={[breadcrumbLd(crumbs)]}
+>
+  <div class="container container-narrow">
+    <Breadcrumbs items={crumbs} />
+    <div class="page-head">
+      <h1>Privacy Policy</h1>
+      <p>Last updated: December 9, 2026</p>
+    </div>
+    <div class="prose">
+      <h2>Summary</h2>
+      <p>
+        Compare Text is designed so that the text you compare stays on your device. The comparison is performed by JavaScript running in your browser, and the content you enter is not sent to our servers.
+      </p>
+
+      <h2>Text and code you enter</h2>
+      <ul>
+        <li>Text and code you paste or type into the comparison tools is processed locally in your browser.</li>
+        <li>It is not uploaded, stored on a server, or shared with third parties by this website.</li>
+        <li>The site does not save your input in cookies or browser storage. Closing or reloading the page clears it.</li>
+        <li>The Copy Results and Download Results buttons also work locally: copying uses your clipboard and downloading creates a file on your own device.</li>
+      </ul>
+
+      <h2>Information collected by our hosting provider</h2>
+      <p>
+        Like most websites, this site is delivered by a hosting provider. Hosting providers typically keep technical server logs, such as IP address, browser type, requested page and time of the request, for security and operational purposes. We do not control these logs, and they do not include the text you enter into the tools because that text never leaves your browser.
+      </p>
+
+      <h2>Cookies, analytics and third-party services</h2>
+      <p>
+        At the time of writing, Compare Text does not use analytics, tracking cookies, or advertising services, and does not load third-party scripts.
+      </p>
+      <p>
+        If we add analytics or advertising in the future (for example Google AdSense), we will update this policy to describe what is collected and why, and will provide any consent choices required by law.
+      </p>
+
+      {
+        ADSENSE_CLIENT && (
+          <>
+            <h2>Advertising</h2>
+            <p>
+              This site displays ads served by Google AdSense. Google and its partners may use cookies or similar technologies to serve and measure ads, including personalized ads based on your visits to this and other websites. You can manage ad personalization in{' '}
+              <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>. The text you enter into the comparison tools is not shared with advertisers.
+            </p>
+          </>
+        )
+      }
+
+      <h2>Links to other websites</h2>
+      <p>
+        Pages on this site may link to other websites. We are not responsible for the privacy practices or content of those sites.
+      </p>
+
+      <h2>Children's privacy</h2>
+      <p>This website is a general-purpose utility and is not directed at children. We do not knowingly collect personal information from anyone.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>We may update this policy as the site changes. The date at the top of this page shows when it was last revised.</p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this policy? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or visit the <a href="/contact">contact page</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

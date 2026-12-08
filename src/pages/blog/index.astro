@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getPosts, readingTime, formatDate } from '../../lib/blog';
+import { breadcrumbLd } from '../../lib/seo';
+import { absUrl } from '../../config';
+
+const posts = await getPosts();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog' },
+];
+const title = 'Compare Text Blog – Guides to Comparing Text and Finding Differences';
+const description = 'Practical guides on how to compare text files, find differences between two texts, and get the most from an online text diff tool.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/blog"
+  jsonLd={[
+    breadcrumbLd(crumbs),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      name: 'Compare Text Blog',
+      url: absUrl('/blog'),
+      description,
+      blogPost: posts.map((p) => ({
+        '@type': 'BlogPosting',
+        headline: p.data.title,
+        url: absUrl(`/blog/${p.id}`),
+        datePublished: p.data.publishedDate.toISOString().slice(0, 10),
+      })),
+    },
+  ]}
+>
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+    <div class="page-head">
+      <h1>Compare Text Blog</h1>
+      <p>Practical guides on comparing text, finding differences and reviewing document changes.</p>
+    </div>
+    <div class="blog-grid">
+      {
+        posts.map((post, i) => (
+          <article class="post-card">
+            <a href={`/blog/${post.id}`} tabindex="-1" aria-hidden="true">
+              <img src={post.data.image} alt={post.data.imageAlt} width="1200" height="630" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+            </a>
+            <div class="post-card-body">
+              <h2>
+                <a href={`/blog/${post.id}`}>{post.data.title}</a>
+              </h2>
+              <p class="post-meta">
+                <time datetime={post.data.publishedDate.toISOString().slice(0, 10)}>{formatDate(post.data.publishedDate)}</time> · {readingTime(post.body ?? '')} min read
+              </p>
+              <p>{post.data.excerpt}</p>
+              <a class="read-link" href={`/blog/${post.id}`}>
+                Read Article <span class="sr-only">: {post.data.title}</span> →
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

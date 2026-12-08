@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found – Compare Text" description="The page you are looking for could not be found." path="/404" noindex>
+  <div class="container container-narrow">
+    <div class="page-head">
+      <h1>Page not found</h1>
+      <p>Sorry, we could not find that page. Try the text comparison tool or browse the blog.</p>
+    </div>
+    <p>
+      <a class="btn btn-primary" href="/" style="text-decoration:none;display:inline-block">Compare text</a>
+      <a class="btn" href="/blog" style="text-decoration:none;display:inline-block;margin-left:8px">Read the blog</a>
+    </p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Comparer from '../components/Comparer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { breadcrumbLd, faqLd, webAppLd } from '../lib/seo';
+
+const title = 'Code Compare Online – Free Code Difference Checker';
+const description = 'Compare two code snippets online and quickly find added, removed, and changed lines.';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Code Compare', href: '/code-compare' },
+];
+const faqs = [
+  {
+    question: 'Which languages does Code Compare support?',
+    answer:
+      'Code Compare works with any text-based code. It is set up for JavaScript, TypeScript, HTML, CSS, JSON, Python, PHP and SQL, and you can paste other formats as plain text.',
+  },
+  {
+    question: 'Is my code uploaded anywhere?',
+    answer: 'No. The comparison runs in your browser, and your code is not sent to a server.',
+  },
+  {
+    question: 'Does Code Compare highlight syntax?',
+    answer:
+      'No. To keep the tool fast and the results accurate, it shows a plain monospace diff with added and removed lines and changes highlighted inside each modified line.',
+  },
+  {
+    question: 'How do I compare two JSON documents with different formatting?',
+    answer:
+      'Select JSON as the language. The tool can pretty-print both documents and optionally sort their keys before comparing, so formatting and key order do not hide the real differences.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/code-compare"
+  jsonLd={[breadcrumbLd(crumbs), webAppLd({ name: 'Code Compare', path: '/code-compare', description }), faqLd(faqs)]}
+>
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+    <section class="hero">
+      <h1>Code Compare Online – Free Code Difference Checker</h1>
+      <p class="hero-desc">
+        Paste two code snippets to see which lines were added, removed or changed. Works with JavaScript, TypeScript, HTML, CSS, JSON, Python, PHP, SQL and more.
+      </p>
+    </section>
+
+    <Comparer mode="code" />
+
+    <AdSlot slot={import.meta.env.PUBLIC_ADSENSE_SLOT} />
+
+    <section class="section prose" aria-labelledby="code-how">
+      <h2 id="code-how">How to compare two pieces of code</h2>
+      <ol>
+        <li>Paste the original code into the left box and the changed code into the right box.</li>
+        <li>Select the language. For JSON, this unlocks options to pretty-print and sort keys before comparing.</li>
+        <li>Choose how detailed the highlighting should be: whole lines, changed words, or individual characters.</li>
+        <li>Click <strong>Compare</strong>, then review the result in side-by-side or unified view.</li>
+      </ol>
+      <h3>Tips for comparing code</h3>
+      <ul>
+        <li>Indentation and spacing are always compared, so changes that matter in languages like Python are never hidden.</li>
+        <li>Turn on <em>Ignore blank lines</em> to skip changes that only add or remove empty lines.</li>
+        <li>For JSON, pretty-print and sort keys so differences in formatting or key order do not hide real changes.</li>
+        <li>Use <em>Character</em> level to find small edits such as a changed operator or a typo in a variable name.</li>
+      </ul>
+      <p>Comparing prose instead of code? Use the <a href="/#tool">text comparison tool</a>.</p>
+    </section>
+
+    <section class="section" aria-labelledby="code-faq">
+      <h2 id="code-faq" class="section-title">Code Compare FAQ</h2>
+      <div class="faq prose">
+        {
+          faqs.map((f) => (
+            <details>
+              <summary>{f.question}</summary>
+              <p>{f.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>

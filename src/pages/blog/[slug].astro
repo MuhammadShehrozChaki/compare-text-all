@@ -1,0 +1,117 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { getPosts, readingTime, formatDate, extractFaq } from '../../lib/blog';
+import { breadcrumbLd, faqLd } from '../../lib/seo';
+import { SITE_NAME, absUrl } from '../../config';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const d = post.data;
+const path = `/blog/${post.id}`;
+const toc = headings.filter((h) => h.depth === 2);
+const minutes = readingTime(post.body ?? '');
+const faqs = extractFaq(post.body ?? '');
+const allPosts = await getPosts();
+const related = d.related.map((slug) => allPosts.find((p) => p.id === slug)).filter(Boolean);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog' },
+  { name: d.title, href: path },
+];
+const iso = (date: Date) => date.toISOString().slice(0, 10);
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  image: [absUrl(d.ogImage), absUrl(d.image)],
+  datePublished: iso(d.publishedDate),
+  dateModified: iso(d.updatedDate ?? d.publishedDate),
+  inLanguage: 'en',
+  keywords: d.primaryKeyword,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': absUrl(path) },
+  author: { '@type': 'Organization', name: SITE_NAME, url: absUrl('/') },
+  publisher: { '@type': 'Organization', name: SITE_NAME, url: absUrl('/') },
+};
+---
+
+<BaseLayout
+  title={d.seoTitle}
+  description={d.description}
+  path={path}
+  type="article"
+  ogImage={d.ogImage}
+  ogImageAlt={d.imageAlt}
+  publishedTime={iso(d.publishedDate)}
+  modifiedTime={iso(d.updatedDate ?? d.publishedDate)}
+  jsonLd={[articleLd, breadcrumbLd(crumbs), ...(faqs.length ? [faqLd(faqs)] : [])]}
+>
+  <div class="container container-narrow">
+    <Breadcrumbs items={crumbs} />
+    <article class="article">
+      <header class="article-header">
+        <h1>{d.title}</h1>
+        <p class="article-meta">
+          Published <time datetime={iso(d.publishedDate)}>{formatDate(d.publishedDate)}</time> · {minutes} min read
+        </p>
+      </header>
+      <figure class="article-figure">
+        <img src={d.image} alt={d.imageAlt} width="1200" height="630" fetchpriority="high" decoding="async" />
+      </figure>
+
+      {
+        toc.length > 1 && (
+          <nav class="toc" aria-labelledby="toc-title">
+            <p class="toc-title" id="toc-title">In this article</p>
+            <ol>
+              {toc.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+
+      <div class="article-body">
+        <Content />
+      </div>
+
+      <AdSlot slot={import.meta.env.PUBLIC_ADSENSE_SLOT} />
+
+      <aside class="cta" aria-labelledby="cta-title">
+        <h2 id="cta-title">Compare your own text now</h2>
+        <p>Paste two versions, click Compare and see every added and removed word. Free, with no sign-up.</p>
+        <a class="btn btn-primary" href="/#tool">Open the Text Compare tool</a>
+      </aside>
+
+      {
+        related.length > 0 && (
+          <aside class="related" aria-labelledby="related-title">
+            <h2 id="related-title">Related articles</h2>
+            <ul>
+              {related.map((r) => (
+                <li>
+                  <a href={`/blog/${r!.id}`}>{r!.data.title}</a>
+                </li>
+              ))}
+              <li>
+                <a href="/code-compare">Code Compare: find differences between two code snippets</a>
+              </li>
+            </ul>
+          </aside>
+        )
+      }
+    </article>
+  </div>
+</BaseLayout>

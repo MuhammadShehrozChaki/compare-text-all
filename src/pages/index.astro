@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Comparer from '../components/Comparer.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { faqLd, webAppLd, websiteLd } from '../lib/seo';
+
+const title = 'Compare Text Online Free – Text Difference Checker';
+const description =
+  'Compare two texts online for free. Find added, removed, and changed words and lines instantly with our simple text comparison tool.';
+
+const faqs = [
+  {
+    question: 'Is Compare Text free to use?',
+    answer: 'Yes. The text comparison tool is free, and you do not need to register or create an account.',
+  },
+  {
+    question: 'Is my text uploaded to a server?',
+    answer:
+      'No. The comparison runs entirely in your browser with JavaScript. The text you paste is not sent to our servers or to any third party.',
+  },
+  {
+    question: 'What is the difference between line, word, and character comparison?',
+    answer:
+      'Line comparison marks whole lines that were added, removed or changed. Word comparison also highlights the specific words that changed inside a modified line. Character comparison highlights individual characters, which helps with spelling fixes and punctuation changes.',
+  },
+  {
+    question: 'How are added and removed words counted?',
+    answer:
+      'Words that appear only in the changed text are counted as added, and words that appear only in the original text are counted as removed. A replaced word counts as one removed word and one added word.',
+  },
+  {
+    question: 'Can I compare code with this tool?',
+    answer: 'Yes. Use the Code Compare page for source code, JSON, HTML, CSS, SQL and other text-based formats.',
+  },
+];
+
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/"
+  jsonLd={[
+    ...websiteLd(),
+    webAppLd({ name: 'Compare Text', path: '/', description }),
+    faqLd(faqs),
+  ]}
+>
+  <div class="container">
+    <section class="hero">
+      <h1>Compare Text Online – Find Differences Instantly</h1>
+      <p class="hero-desc">
+        Compare two texts online for free. Find added, removed, and changed content instantly with our simple text comparison tool.
+      </p>
+    </section>
+
+    <Comparer mode="text" />
+
+    <AdSlot slot={import.meta.env.PUBLIC_ADSENSE_SLOT} />
+
+    <section class="section" aria-labelledby="how-title">
+      <h2 id="how-title" class="section-title">How to compare two texts online</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>1. Paste both versions</h3>
+          <p>Add your original content to the left box and the updated content to the right box. You can also type directly into either box.</p>
+        </div>
+        <div class="card">
+          <h3>2. Choose your options</h3>
+          <p>Pick word or character highlighting and decide whether to ignore whitespace, capitalization or blank lines.</p>
+        </div>
+        <div class="card">
+          <h3>3. Click Compare</h3>
+          <p>Added text is shown in green and removed text in red. Switch between side-by-side and unified views, then copy or download the results.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="features-title">
+      <h2 id="features-title" class="section-title">A simple text difference checker</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Line, word and character level</h3>
+          <p>Spot changed lines at a glance, then zoom in to the exact words or characters that were edited.</p>
+        </div>
+        <div class="card">
+          <h3>Ignore options</h3>
+          <p>Skip differences in spacing, capitalization or empty lines when they are not relevant to your review.</p>
+        </div>
+        <div class="card">
+          <h3>Two result views</h3>
+          <p>Use side-by-side view to read both versions together, or unified view for a compact list of changes.</p>
+        </div>
+        <div class="card">
+          <h3>Copy or download</h3>
+          <p>Export the comparison as plain text to share in an email, ticket or document review.</p>
+        </div>
+        <div class="card">
+          <h3>Runs in your browser</h3>
+          <p>The comparison happens on your device. Nothing you paste is uploaded to a server.</p>
+        </div>
+        <div class="card">
+          <h3>Works for code too</h3>
+          <p>Need to compare source code or JSON? Try the <a href="/code-compare">Code Compare</a> tool.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prose" aria-labelledby="uses-title">
+      <h2 id="uses-title">When is a text comparison tool useful?</h2>
+      <p>
+        Reading two similar documents side by side is slow, and small edits are easy to miss. A text diff tool does the matching for you, so you can concentrate on reviewing the changes.
+        People commonly use it to:
+      </p>
+      <ul>
+        <li>Check what an editor or client changed in a revised article or report.</li>
+        <li>Compare old and new website copy before publishing.</li>
+        <li>Review changes to contracts, policies and other written documents.</li>
+        <li>Find a missing or newly added paragraph in a long text.</li>
+        <li>Compare configuration files, notes or snippets of code.</li>
+      </ul>
+      <p>
+        New to text comparison? Read our guides on <a href="/blog/how-to-compare-two-text-files-online">how to compare two text files online</a> and
+        <a href="/blog/how-to-find-differences-between-two-texts">how to find differences between two texts</a>.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="section-title">Frequently asked questions</h2>
+      <div class="faq prose">
+        {
+          faqs.map((f) => (
+            <details>
+              <summary>{f.question}</summary>
+              <p>{f.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>

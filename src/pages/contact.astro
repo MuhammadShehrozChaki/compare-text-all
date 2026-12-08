@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { breadcrumbLd } from '../lib/seo';
+import { CONTACT_EMAIL } from '../config';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Contact', href: '/contact' },
+];
+---
+
+<BaseLayout
+  title="Contact Compare Text"
+  description="Contact Compare Text with questions, feedback, bug reports or suggestions for the text comparison tool."
+  path="/contact"
+  jsonLd={[breadcrumbLd(crumbs)]}
+>
+  <div class="container container-narrow">
+    <Breadcrumbs items={crumbs} />
+    <div class="page-head">
+      <h1>Contact</h1>
+      <p>Questions, feedback or a bug to report? Send us an email.</p>
+    </div>
+    <div class="prose">
+      <div class="contact-box">
+        <p class="muted">Email</p>
+        <!-- PLACEHOLDER: change CONTACT_EMAIL in src/config.ts to your real address. -->
+        <p class="contact-email"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      </div>
+      <h2>Helpful details to include</h2>
+      <ul>
+        <li>The page you were using (Text Compare or Code Compare).</li>
+        <li>Your browser and device.</li>
+        <li>What you expected to happen and what happened instead.</li>
+      </ul>
+      <p>
+        Please do not email sensitive documents. If you are reporting a problem with a comparison, a short, non-confidential example is enough to reproduce most issues.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

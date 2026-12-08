@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { breadcrumbLd } from '../lib/seo';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about' },
+];
+---
+
+<BaseLayout
+  title="About Compare Text – A Simple Online Text Comparison Utility"
+  description="Compare Text is a simple, free online utility that helps you compare text and code and identify differences instantly in your browser."
+  path="/about"
+  jsonLd={[breadcrumbLd(crumbs)]}
+>
+  <div class="container container-narrow">
+    <Breadcrumbs items={crumbs} />
+    <div class="page-head">
+      <h1>About Compare Text</h1>
+      <p>A simple online utility designed to help you compare text and identify differences.</p>
+    </div>
+    <div class="prose">
+      <h2>What Compare Text does</h2>
+      <p>
+        Compare Text lets you paste two versions of a text and see exactly what changed between them. Added content is highlighted in green, removed content in red, and unchanged content is shown normally. You can compare line by line, word by word, or character by character, and review the results side by side or in a unified list.
+      </p>
+      <p>
+        A separate <a href="/code-compare">Code Compare</a> mode helps with source code, JSON and other text-based formats.
+      </p>
+      <h2>How the site works</h2>
+      <ul>
+        <li><strong>Free to use.</strong> There is nothing to buy and no subscription.</li>
+        <li><strong>No registration.</strong> There are no accounts or logins.</li>
+        <li><strong>Runs in your browser.</strong> The comparison is calculated on your device using JavaScript. The text you paste is not uploaded to a server. See the <a href="/privacy-policy">Privacy Policy</a> for details.</li>
+      </ul>
+      <h2>The blog</h2>
+      <p>
+        The <a href="/blog">blog</a> contains practical guides on comparing documents and finding differences between texts. The articles are written to explain the concepts and show how to get the most from the tool.
+      </p>
+      <h2>Get in touch</h2>
+      <p>
+        Found a bug, or have a suggestion to improve the tool? Visit the <a href="/contact">contact page</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

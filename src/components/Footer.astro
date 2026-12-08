@@ -1,0 +1,29 @@
+---
+import { SITE_NAME } from '../config';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <p class="footer-title">{SITE_NAME}</p>
+      <p class="muted">A free online utility for comparing text and code. Your text stays in your browser.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="/">Text Compare</a></li>
+        <li><a href="/code-compare">Code Compare</a></li>
+        <li><a href="/alphabet-checker">Alphabet Checker</a></li>
+        <li><a href="/counter-checker">Counter Checker</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/privacy-policy">Privacy Policy</a></li>
+        <li><a href="/terms-of-use">Terms of Use</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p class="muted">© {year} {SITE_NAME}. All rights reserved.</p>
+  </div>
+</footer>
