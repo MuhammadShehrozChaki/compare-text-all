@@ -1,6 +1,6 @@
 // Central site configuration. Edit values here.
 
-export const SITE_NAME = 'Compare Text';
+export const SITE_NAME = 'Toolzen';
 
 // PLACEHOLDER: replace with your real contact address before launch.
 export const CONTACT_EMAIL = 'contact@your-domain.example';

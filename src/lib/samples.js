@@ -1,13 +1,13 @@
 // Sample inputs for the "Load Sample Text" button.
 
 export const TEXT_SAMPLE = {
-  original: `Compare Text is a simple online tool for finding differences between two pieces of text.
+  original: `Toolzen is a simple online tool for finding differences between two pieces of text.
 The quick brown fox jumps over the lazy dog.
 Paste your original version on the left side.
 
 This paragraph exists only in the original version.
 Thank you for visiting.`,
-  modified: `Compare Text is a simple free tool for finding differences between two versions of text.
+  modified: `Toolzen is a simple free tool for finding differences between two versions of text.
 The quick brown fox leaps over the lazy dog.
 Paste your original version on the left side.
 

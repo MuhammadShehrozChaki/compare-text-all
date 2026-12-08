@@ -165,11 +165,11 @@ function ogDefault() {
   let b = '';
   b += `<circle cx="1080" cy="120" r="200" fill="${C.accentSoft}" opacity=".7"/><circle cx="100" cy="560" r="170" fill="${C.accentSoft}" opacity=".7"/>`;
   b += `<g transform="translate(110 150) scale(3.2)"><rect x="1" y="1" width="30" height="30" rx="8" fill="${C.accent}"/><rect x="6.5" y="8" width="8" height="2.6" rx="1.3" fill="#fff"/><rect x="6.5" y="13.5" width="8" height="2.6" rx="1.3" fill="#fff" opacity=".6"/><rect x="6.5" y="19" width="8" height="2.6" rx="1.3" fill="#fff" opacity=".6"/><rect x="17.5" y="8" width="8" height="2.6" rx="1.3" fill="#fff" opacity=".6"/><rect x="17.5" y="13.5" width="8" height="2.6" rx="1.3" fill="#86efac"/><rect x="17.5" y="19" width="8" height="2.6" rx="1.3" fill="#fff" opacity=".6"/></g>`;
-  b += `<text x="110" y="370" font-family="${SANS}" font-size="84" font-weight="800" fill="${C.ink}" letter-spacing="-2">Compare Text</text>`;
-  b += `<text x="110" y="440" font-family="${SANS}" font-size="38" fill="#5a6376">Free online text and code comparison tool</text>`;
-  b += `<text x="110" y="500" font-family="${SANS}" font-size="28" fill="${C.accent}" font-weight="600">Find added, removed and changed text instantly</text>`;
+  b += `<text x="110" y="370" font-family="${SANS}" font-size="84" font-weight="800" fill="${C.ink}" letter-spacing="-2">Toolzen</text>`;
+  b += `<text x="110" y="440" font-family="${SANS}" font-size="38" fill="#5a6376">Free online text and code tools</text>`;
+  b += `<text x="110" y="500" font-family="${SANS}" font-size="28" fill="${C.accent}" font-weight="600">Compare text, check letters, count characters</text>`;
   b += `<rect x="760" y="300" width="330" height="40" rx="12" fill="#fdeceb"/>` + bar(784, 312, 220, 'del') + `<rect x="760" y="352" width="330" height="40" rx="12" fill="#e7f7ed"/>` + bar(784, 364, 250, 'add') + bar(784, 416, 200, 'plain') + bar(784, 450, 150, 'plain');
-  return svgWrap(1200, 630, b, 'Compare Text', 'Compare Text: free online text comparison tool');
+  return svgWrap(1200, 630, b, 'Toolzen', 'Toolzen: free online text and code tools');
 }
 
 const out = (p, s) => { writeFileSync(p, s); console.log('wrote', p); };

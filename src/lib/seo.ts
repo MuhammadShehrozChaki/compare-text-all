@@ -52,7 +52,7 @@ export function websiteLd() {
       '@type': 'WebSite',
       name: SITE_NAME,
       url: absUrl('/'),
-      description: 'Free online tool to compare two texts and find differences instantly.',
+      description: 'Free online text tools: compare text and code, check capital and small letters, and count characters.',
       inLanguage: 'en',
     },
     {

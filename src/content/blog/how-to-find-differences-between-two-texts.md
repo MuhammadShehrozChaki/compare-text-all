@@ -43,7 +43,7 @@ Follow these simple steps:
 
 ### Step 1: Open an Online Text Comparison Tool
 
-Visit the [Compare Text tool](/).
+Visit the [Toolzen text compare tool](/).
 
 The tool should provide two text fields where you can enter the content you want to compare.
 
@@ -166,4 +166,4 @@ Yes, if the tool supports code comparison. A dedicated code mode can make it eas
 
 Finding differences between two texts does not have to be complicated. Instead of manually reading both versions, use a comparison tool to highlight changes and review them quickly.
 
-Try the free [Compare Text tool](/) to find differences between your text versions.
+Try the free [Toolzen text compare tool](/) to find differences between your text versions.

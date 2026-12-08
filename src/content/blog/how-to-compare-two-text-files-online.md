@@ -41,7 +41,7 @@ Follow these steps:
 
 ### Step 1: Open the Comparison Tool
 
-Open the [Compare Text tool](/) in your browser.
+Open the [Toolzen text compare tool](/) in your browser.
 
 You do not need to create an account or install desktop software.
 
@@ -154,10 +154,10 @@ Text comparison identifies differences between two versions of provided content.
 
 ### Is my text stored on a server?
 
-This depends on how the tool is implemented. If the comparison is performed entirely in the browser, the text does not need to be uploaded to a server. Compare Text works this way: the comparison runs in your browser, and the text you paste is not uploaded to a server.
+This depends on how the tool is implemented. If the comparison is performed entirely in the browser, the text does not need to be uploaded to a server. Toolzen works this way: the comparison runs in your browser, and the text you paste is not uploaded to a server.
 
 ## Conclusion
 
 Comparing two text files does not need to be a slow manual process. A simple online text comparison tool can help you identify additions, removals, and changes in seconds.
 
-Try the free [Compare Text tool](/) to compare your original and updated content.
+Try the free [Toolzen text compare tool](/) to compare your original and updated content.

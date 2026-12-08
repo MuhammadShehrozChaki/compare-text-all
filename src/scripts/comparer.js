@@ -266,7 +266,7 @@ function init(root) {
 
   /* ---------- actions ---------- */
   function currentExport() {
-    const title = mode === 'code' ? 'Code Compare results' : 'Compare Text results';
+    const title = mode === 'code' ? 'Code Compare results' : 'Toolzen results';
     return toUnifiedText(state.result, { title, date: new Date().toISOString() });
   }
 

@@ -1,4 +1,4 @@
-# Compare Text
+# Toolzen
 
 Free online text and code comparison tool with an SEO blog. Static site built with [Astro](https://astro.build): no backend, no database, no accounts. The diff runs in the browser.
 
@@ -10,7 +10,8 @@ npm run dev        # http://localhost:4321
 npm test           # unit tests for the diff engine
 npm run build      # static output in dist/
 npm run preview    # serve the production build
-python3 scripts/e2e.py   # optional browser checks (needs: pip install playwright + Chrome)
+python3 scripts/e2e-compare.py   # optional browser tests (needs Playwright + Chrome)
+python3 scripts/e2e-tools.py
 ```
 
 ## Configure before launch
@@ -28,15 +29,17 @@ src/
   config.ts              site name, nav, contact email, AdSense switch
   lib/diff.js            Myers diff engine (lines, words, characters)
   lib/format.js          JSON pretty-print / key sorting for Code Compare
-  lib/samples.js         sample inputs
-  scripts/comparer.js    browser UI logic (compare, swap, copy, download, views)
+  lib/count.js           letter/character counting (Alphabet and Counter Checker)
+  lib/samples.js         language list for Code Compare
+  scripts/comparer.js    browser UI logic (compare, swap, copy, views)
+  scripts/tools.js       Alphabet Checker and Counter Checker UI
   components/            Header, Footer, Comparer, Breadcrumbs, AdSlot
   layouts/BaseLayout.astro   all SEO meta, Open Graph, Twitter, JSON-LD
   content/blog/*.md      blog articles (Markdown + frontmatter)
-  pages/                 index, code-compare, blog, about, contact, privacy-policy, terms-of-use, 404, sitemap.xml, robots.txt
+  pages/                 index, code-compare, alphabet-checker, counter-checker, blog, about, contact, privacy-policy, terms-of-use, 404, sitemap.xml, robots.txt
 public/images/blog/      article SVGs        public/images/og/   PNG social images
-scripts/                 generate-images.mjs, render-og.py, e2e.py
-tests/diff.test.js
+scripts/                 generate-images.mjs, render-og.py, e2e-compare.py, e2e-tools.py
+tests/diff.test.js, tests/count.test.js
 ```
 
 ## Publish the next blog article
