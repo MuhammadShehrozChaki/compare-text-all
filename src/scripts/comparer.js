@@ -55,7 +55,18 @@ function init(root) {
     requestAnimationFrame(() => (liveRegion.textContent = msg));
   }
 
+  // Clear buttons only show when there is something to clear.
+  function updateClearButtons() {
+    const o = root.querySelector('[data-action="clear-original"]');
+    const m = root.querySelector('[data-action="clear-modified"]');
+    const all = root.querySelector('[data-action="clear-all"]');
+    if (o) o.hidden = left.value === '';
+    if (m) m.hidden = right.value === '';
+    if (all) all.hidden = left.value === '' && right.value === '';
+  }
+
   function updateCounts() {
+    updateClearButtons();
     for (const [ta, key] of [
       [left, 'original'],
       [right, 'modified'],
