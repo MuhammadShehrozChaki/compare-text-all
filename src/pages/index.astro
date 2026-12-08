@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Comparer from '../components/Comparer.astro';
 import AdSlot from '../components/AdSlot.astro';
+import RelatedTools from '../components/RelatedTools.astro';
 import { faqLd, webAppLd, websiteLd } from '../lib/seo';
 
 const title = 'Compare Text Online Free – Text Difference Checker';
@@ -71,7 +72,7 @@ const faqs = [
         </div>
         <div class="card">
           <h3>3. Click Compare</h3>
-          <p>Added text is shown in green and removed text in red. Switch between side-by-side and unified views, then copy or download the results.</p>
+          <p>Added text is shown in green and removed text in red. Switch between side-by-side and unified views, then copy the results.</p>
         </div>
       </div>
     </section>
@@ -92,8 +93,8 @@ const faqs = [
           <p>Use side-by-side view to read both versions together, or unified view for a compact list of changes.</p>
         </div>
         <div class="card">
-          <h3>Copy or download</h3>
-          <p>Export the comparison as plain text to share in an email, ticket or document review.</p>
+          <h3>Copy results</h3>
+          <p>Copy the comparison as plain text to share in an email, ticket or document review.</p>
         </div>
         <div class="card">
           <h3>Runs in your browser</h3>
@@ -124,6 +125,17 @@ const faqs = [
         <a href="/blog/how-to-find-differences-between-two-texts">how to find differences between two texts</a>.
       </p>
     </section>
+
+    <section class="section prose" aria-labelledby="works-title">
+      <h2 id="works-title">How the text comparison works</h2>
+      <p>
+        Toolzen splits both texts into lines and finds the longest run of lines they have in common. Whatever is left over is marked as added or removed.
+        Where a removed line and an added line are similar, they are paired as a changed line and the exact words or characters that differ are highlighted inside it.
+        The whole process runs in your browser, so your text never leaves your device.
+      </p>
+    </section>
+
+    <RelatedTools current="/" />
 
     <section class="section" aria-labelledby="faq-title">
       <h2 id="faq-title" class="section-title">Frequently asked questions</h2>

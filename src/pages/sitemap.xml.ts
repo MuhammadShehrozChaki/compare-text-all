@@ -1,11 +1,11 @@
 import type { APIRoute } from 'astro';
 import { getPosts } from '../lib/blog';
-import { absUrl } from '../config';
+import { SITE_CONFIGURED, absUrl } from '../config';
 
 export const GET: APIRoute = async () => {
   const posts = await getPosts();
   const staticPages = ['/', '/code-compare', '/alphabet-checker', '/counter-checker', '/blog', '/about', '/contact', '/privacy-policy', '/terms-of-use'];
-  const urls: { loc: string; lastmod?: string }[] = [
+  const urls: { loc: string; lastmod?: string }[] = !SITE_CONFIGURED ? [] : [
     ...staticPages.map((p) => ({ loc: absUrl(p) })),
     ...posts.map((p) => ({
       loc: absUrl(`/blog/${p.id}`),

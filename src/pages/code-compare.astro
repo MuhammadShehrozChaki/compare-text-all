@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Comparer from '../components/Comparer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import AdSlot from '../components/AdSlot.astro';
+import RelatedTools from '../components/RelatedTools.astro';
 import { breadcrumbLd, faqLd, webAppLd } from '../lib/seo';
 
 const title = 'Code Compare Online – Free Code Difference Checker';
@@ -70,6 +71,16 @@ const faqs = [
       </ul>
       <p>Comparing prose instead of code? Use the <a href="/#tool">text comparison tool</a>.</p>
     </section>
+
+    <section class="section prose" aria-labelledby="code-works">
+      <h2 id="code-works">How code comparison works</h2>
+      <p>
+        The tool compares the two versions line by line and marks lines that were added or removed. When a removed line and an added line are similar, they are shown as one changed line with the differing words highlighted.
+        Everything runs in your browser, so your code is not uploaded.
+      </p>
+    </section>
+
+    <RelatedTools current="/code-compare" />
 
     <section class="section" aria-labelledby="code-faq">
       <h2 id="code-faq" class="section-title">Code Compare FAQ</h2>

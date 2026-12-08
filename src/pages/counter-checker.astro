@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RelatedTools from '../components/RelatedTools.astro';
 import { breadcrumbLd, faqLd, webAppLd } from '../lib/seo';
 
 const title = 'Character Counter – Count Characters and Numbers in Any Text';
@@ -45,12 +46,24 @@ const faqs = [
       </div>
     </section>
 
+    <section class="section prose" aria-labelledby="counter-how">
+      <h2 id="counter-how">How to count characters and numbers</h2>
+      <ol>
+        <li>Type or paste your text or numbers into the box to see the character, word and line totals.</li>
+        <li>To count one specific number, letter or word, type it into the "Count a specific number or character" box.</li>
+        <li>Turn on Match case if capital and small letters should be counted as different.</li>
+      </ol>
+      <h2>How it works</h2>
+      <p>The tool scans your text in your browser and tallies characters, words and lines. For the search box it counts how many times your entry appears in the text, without double-counting overlaps. Nothing is sent to a server.</p>
+    </section>
+
     <section class="section prose" aria-labelledby="counter-faq">
       <h2 id="counter-faq">Counter Checker FAQ</h2>
       <div class="faq">
         {faqs.map((f) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}
       </div>
     </section>
+    <RelatedTools current="/counter-checker" />
   </div>
 </BaseLayout>
 

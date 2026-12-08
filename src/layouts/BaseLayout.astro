@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { ADSENSE_CLIENT, SITE_NAME, absUrl } from '../config';
+import { ADSENSE_CLIENT, SITE_CONFIGURED, SITE_NAME, absUrl } from '../config';
 
 interface Props {
   title: string;
@@ -30,8 +30,10 @@ const {
   modifiedTime,
 } = Astro.props;
 
-const canonical = absUrl(path);
-const ogImageUrl = absUrl(ogImage);
+// Without a configured production domain: no canonical, no absolute URLs, no indexing.
+const canonical = SITE_CONFIGURED && !noindex ? absUrl(path) : '';
+const ogImageUrl = SITE_CONFIGURED ? absUrl(ogImage) : '';
+const robots = !SITE_CONFIGURED ? 'noindex, nofollow' : noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large';
 ---
 
 <!doctype html>
@@ -41,8 +43,8 @@ const ogImageUrl = absUrl(ogImage);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="robots" content={robots} />
     <meta name="theme-color" content="#5156d6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
@@ -50,11 +52,11 @@ const ogImageUrl = absUrl(ogImage);
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={ogImageAlt} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    {ogImageUrl && <meta property="og:image:width" content="1200" />}
+    {ogImageUrl && <meta property="og:image:height" content="630" />}
+    {ogImageUrl && <meta property="og:image:alt" content={ogImageAlt} />}
     <meta property="og:locale" content="en_US" />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
@@ -62,10 +64,10 @@ const ogImageUrl = absUrl(ogImage);
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content={ogImageAlt} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+    {ogImageUrl && <meta name="twitter:image:alt" content={ogImageAlt} />}
 
-    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    {SITE_CONFIGURED && jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
 
     {
       ADSENSE_CLIENT && (
