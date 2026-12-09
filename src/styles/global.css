@@ -403,3 +403,31 @@ html.is-navigating { cursor: progress; }
 
 /* Logo mark in the header */
 .brand-mark { display: block; width: 36px; height: auto; flex: none; }
+
+/* Logo colours on the input boxes: blue for the original, green for the changed text. Both sampled from the logo mark. */
+:root {
+  --brand-blue: #1681ed;
+  --brand-blue-deep: #0b66c2;
+  --brand-green: #2aa25c;
+  --brand-green-deep: #17794a;
+}
+.panel { border: 2px solid var(--brand-blue); border-radius: 14px; box-shadow: 0 6px 18px rgba(22, 129, 237, .10); }
+.panel-new { border-color: var(--brand-green); box-shadow: 0 6px 18px rgba(42, 162, 92, .12); }
+.panel-head { border-radius: 12px 12px 0 0; background: var(--surface); border-bottom: 1px solid #cfe3fb; }
+.panel-new .panel-head { background: var(--surface); border-bottom-color: #cdebd9; }
+.panel-orig .panel-head { background: var(--surface); border-bottom-color: #cfe3fb; }
+.panel-orig .panel-title { color: var(--brand-blue-deep); }
+.panel-new .panel-title { color: var(--brand-green-deep); }
+.panel:has(.editor:focus) { border-color: var(--brand-blue); box-shadow: 0 0 0 4px rgba(22, 129, 237, .22); }
+.panel-new:has(.editor:focus) { border-color: var(--brand-green); box-shadow: 0 0 0 4px rgba(42, 162, 92, .24); }
+.panel-orig:has(.editor:focus) { border-color: var(--brand-blue); box-shadow: 0 0 0 4px rgba(22, 129, 237, .22); }
+.field input:focus, .field textarea:focus { border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(22, 129, 237, .22); }
+
+/* Primary button in the two logo colours (white text keeps 5:1 contrast on both ends). */
+.btn-primary { background: linear-gradient(90deg, #0f6fd0, #1a7f4b); border-color: transparent; }
+.btn-primary:hover:not(:disabled) { background: linear-gradient(90deg, #0b5fb5, #17794a); border-color: transparent; }
+.btn-primary:active:not(:disabled) { background: linear-gradient(90deg, #0a56a3, #146a40); }
+
+/* Bigger logo and name in the header. */
+.brand { font-size: 1.35rem; gap: 12px; }
+.brand-mark { width: 44px; }
