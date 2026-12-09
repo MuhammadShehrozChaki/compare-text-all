@@ -7,7 +7,6 @@ import { CONTACT_FORM_TO } from '../config';
   method="post"
   action={`https://formsubmit.co/${CONTACT_FORM_TO}`}
   data-contact-form
-  data-endpoint={`https://formsubmit.co/ajax/${CONTACT_FORM_TO}`}
   novalidate
 >
   <div class="field">
@@ -65,46 +64,58 @@ import { CONTACT_FORM_TO } from '../config';
       setError(f, bad ? messages[f.name] : '');
       return !bad;
     }
+    function resetButton() {
+      submit.disabled = false;
+      submit.textContent = 'Send message';
+      form!.removeAttribute('aria-busy');
+    }
     fields.forEach((f) => {
       f.input.addEventListener('blur', () => { if (f.input.value) check(f); });
       f.input.addEventListener('input', () => { if (f.input.hasAttribute('aria-invalid')) check(f); });
     });
 
-    form.addEventListener('submit', async (e) => {
+    // FormSubmit sends the visitor back here with ?sent=1 after it has emailed the message.
+    const params = new URLSearchParams(location.search);
+    if (params.get('sent') === '1') {
+      status.className = 'form-status is-ok';
+      status.textContent = 'Thank you. Your message was sent. We will reply to the email address you gave.';
+      params.delete('sent');
+      const rest = params.toString();
+      history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+    }
+    // Coming back with the browser's Back button must not leave the button stuck on "Sending".
+    window.addEventListener('pageshow', resetButton);
+
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
       status.textContent = '';
       status.className = 'form-status';
       const results = fields.map(check);
       const firstBad = fields[results.indexOf(false)];
       if (firstBad) { firstBad.input.focus(); return; }
+      const honey = form.elements.namedItem('_honey') as HTMLInputElement;
+      if (honey && honey.value) { form.reset(); return; }
 
-      const body: Record<string, string> = {};
-      new FormData(form).forEach((v, k) => { body[k] = String(v); });
-      if (body._honey) { form.reset(); return; }
-      delete body._honey;
+      let next = form.elements.namedItem('_next') as HTMLInputElement | null;
+      if (!next) {
+        next = document.createElement('input');
+        next.type = 'hidden';
+        next.name = '_next';
+        form.append(next);
+      }
+      next.value = location.origin + location.pathname + '?sent=1';
 
       submit.disabled = true;
       submit.textContent = 'Sending…';
       form.setAttribute('aria-busy', 'true');
-      try {
-        const res = await fetch(form.dataset.endpoint!, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(body),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !(data.success === true || data.success === 'true')) throw new Error('send failed');
-        form.reset();
-        status.className = 'form-status is-ok';
-        status.textContent = 'Thank you. Your message was sent. We will reply to the email address you gave.';
-      } catch {
+      // Safety net: if the page is still here after 20 seconds, the request did not go through.
+      window.setTimeout(() => {
+        if (!submit.disabled) return;
+        resetButton();
         status.className = 'form-status is-error';
-        status.textContent = 'Your message could not be sent. Your text is still in the form. Please try again in a moment.';
-      } finally {
-        submit.disabled = false;
-        submit.textContent = 'Send message';
-        form.removeAttribute('aria-busy');
-      }
+        status.textContent = 'Your message could not be sent. Your text is still in the form. Please check your connection and try again.';
+      }, 20000);
+      HTMLFormElement.prototype.submit.call(form);
     });
   }
 </script>

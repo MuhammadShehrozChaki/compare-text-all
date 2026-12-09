@@ -14,10 +14,13 @@ try:
             pg = b.new_page(viewport={"width": w, "height": h}); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
             sent = []
             def handle(route):
-                sent.append(json.loads(route.request.post_data)); route.fulfill(status=200, content_type="application/json", body='{"success":"true","message":"ok"}')
-            pg.route("https://formsubmit.co/ajax/**", handle)
+                sent.append(route.request.post_data)
+                nxt = [x.split("=", 1)[1] for x in route.request.post_data.split("&") if x.startswith("_next=")][0]
+                from urllib.parse import unquote
+                route.fulfill(status=302, headers={"Location": unquote(nxt)})
+            pg.route("https://formsubmit.co/**", handle)
             pg.goto("http://127.0.0.1:4450/contact"); pg.wait_for_selector("form[data-contact-form]")
-            check(f"{w}: form posts to the owner address", "muhammadshehrozchaki@gmail.com" in pg.get_attribute("form", "data-endpoint"))
+            check(f"{w}: form posts to the owner address", "muhammadshehrozchaki@gmail.com" in pg.get_attribute("form", "action"))
             check(f"{w}: three required fields", pg.locator("form [required]").count() == 3)
             pg.click("[data-submit]")
             check(f"{w}: empty submit sends nothing", not sent)
@@ -26,15 +29,23 @@ try:
             check(f"{w}: focus goes to first invalid field", pg.evaluate("document.activeElement.id") == "cf-name")
             pg.fill("#cf-name", "Ali"); pg.fill("#cf-email", "not-an-email"); pg.fill("#cf-message", "Hello there")
             pg.click("[data-submit]"); check(f"{w}: bad email is rejected", not sent and "valid email" in pg.inner_text("#cf-email-err"))
-            pg.fill("#cf-email", "ali@example.com"); pg.click("[data-submit]"); pg.wait_for_function("document.querySelector('[data-status]').textContent.length>0")
-            check(f"{w}: valid form is sent once with all fields", len(sent) == 1 and sent[0]["name"] == "Ali" and sent[0]["email"] == "ali@example.com" and sent[0]["message"] == "Hello there" and "_honey" not in sent[0], str(sent))
-            check(f"{w}: success message and cleared form", "Thank you" in pg.inner_text("[data-status]") and pg.input_value("#cf-name") == "")
             ov = pg.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"); check(f"{w}: no horizontal overflow", not ov)
-            # failure keeps the text
-            pg.unroute("https://formsubmit.co/ajax/**"); pg.route("https://formsubmit.co/ajax/**", lambda r: r.fulfill(status=500, body="{}"))
-            pg.fill("#cf-name", "Ali"); pg.fill("#cf-email", "ali@example.com"); pg.fill("#cf-message", "Keep me"); pg.click("[data-submit]")
-            pg.wait_for_function("document.querySelector('[data-status]').textContent.includes('could not')")
-            check(f"{w}: failed send keeps the typed message", pg.input_value("#cf-message") == "Keep me" and not pg.is_disabled("[data-submit]"))
+            pg.fill("#cf-email", "ali@example.com"); pg.click("[data-submit]")
+            pg.wait_for_function("document.querySelector('[data-status]') && document.querySelector('[data-status]').textContent.includes('Thank you')", timeout=10000)
+            body = sent[0] if sent else ""
+            check(f"{w}: valid form is posted once with all fields", len(sent) == 1 and "name=Ali" in body and "email=ali%40example.com" in body and "message=Hello+there" in body, body)
+            check(f"{w}: returns to the contact page with a thank-you and a clean URL", pg.url.endswith("/contact") and "sent=1" not in pg.url, pg.url)
+            check(f"{w}: form is empty again and button is usable", pg.input_value("#cf-name") == "" and not pg.is_disabled("[data-submit]") and pg.inner_text("[data-submit]") == "Send message")
+            # a request that never answers must not leave the button stuck forever
+            pg.unroute("https://formsubmit.co/**")
+            hp = b.new_page(viewport={"width": w, "height": h}); hp.clock.install()
+            hp.route("https://formsubmit.co/**", lambda r: r.fulfill(status=204))  # request ends but the page never navigates away
+            hp.goto("http://127.0.0.1:4450/contact"); hp.wait_for_selector("form[data-contact-form]")
+            hp.fill("#cf-name", "Ali"); hp.fill("#cf-email", "ali@example.com"); hp.fill("#cf-message", "Keep me")
+            hp.click("[data-submit]"); check(f"{w}: shows Sending while waiting", hp.inner_text("[data-submit]").startswith("Sending") and hp.is_disabled("[data-submit]"))
+            hp.clock.run_for(21000)
+            check(f"{w}: if the page never leaves, it ends in an error after 20 seconds, not a stuck button", not hp.is_disabled("[data-submit]") and "could not be sent" in hp.inner_text("[data-status]") and hp.input_value("#cf-message") == "Keep me", hp.inner_text("[data-status]"))
+            hp.close()
             # footer
             fh = pg.evaluate("document.querySelector('.site-footer').getBoundingClientRect().height")
             print(f"  footer height {w}px: {fh:.0f}")
