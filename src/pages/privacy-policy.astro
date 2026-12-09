@@ -74,7 +74,7 @@ const crumbs = [
 
       <h2>Contact</h2>
       <p>
-        Questions about this policy? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or visit the <a href="/contact">contact page</a>.
+        Questions about this policy? {CONTACT_EMAIL ? <>Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or visit</> : 'Visit'} the <a href="/contact">contact page</a>.
       </p>
     </div>
   </div>

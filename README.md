@@ -20,6 +20,7 @@ python3 scripts/e2e-tools.py
 | --- | --- |
 | Domain (canonical URLs, sitemap, robots, Open Graph) | `SITE_URL` env var only (e.g. `https://www.yourdomain.com`). If it is unset, invalid, a `*.vercel.app`/localhost address, or the build is a Vercel Preview, every page is `noindex`, no canonical URLs are written and `sitemap.xml` is empty. |
 | Contact email (placeholder) | `CONTACT_EMAIL` in `src/config.ts` |
+| Contact email | `PUBLIC_CONTACT_EMAIL` env var (e.g. `hello@yourdomain.com`). While unset, no address is shown and the legal pages link to the contact page instead. |
 | AdSense (optional, off by default) | `PUBLIC_ADSENSE_CLIENT` and `PUBLIC_ADSENSE_SLOT` env vars. Nothing renders until both are set. Update the Privacy Policy if you add other ad or analytics services. |
 
 ## Project structure

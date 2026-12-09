@@ -51,9 +51,9 @@ Paste the first version of your document into the Original Text field.
 
 This is the version you want to use as your starting point.
 
-### Step 3: Add Your Updated Text
+### Step 3: Add Your Changed Text
 
-Paste the revised version into the Modified Text field.
+Paste the revised version into the Changed Text field.
 
 Make sure both text fields contain the content you want to compare.
 

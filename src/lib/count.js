@@ -2,13 +2,31 @@
 
 const LINE_SPLIT = /\r\n|\r|\n/;
 
+const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+
+/** Characters as a person sees them: an emoji, a flag or a letter with accents counts once. */
+export function countChars(text, skipSpaces = false) {
+  let n = 0;
+  if (segmenter) {
+    for (const { segment } of segmenter.segment(text)) {
+      if (skipSpaces && /^\s+$/u.test(segment)) continue;
+      n++;
+    }
+  } else {
+    for (const ch of text) {
+      if (skipSpaces && /\s/u.test(ch)) continue;
+      n++;
+    }
+  }
+  return n;
+}
+
 /** Analyse a text: letter case, digits, spaces, words, lines and a per-letter (A-Z) breakdown. */
 export function analyze(text) {
   const upperAZ = new Array(26).fill(0);
   const lowerAZ = new Array(26).fill(0);
-  let upper = 0, lower = 0, otherLetters = 0, digits = 0, spaces = 0, symbols = 0, chars = 0;
+  let upper = 0, lower = 0, otherLetters = 0, digits = 0, spaces = 0, symbols = 0;
   for (const ch of text) {
-    chars++;
     if (/\p{Lu}/u.test(ch)) {
       upper++;
       const c = ch.charCodeAt(0);
@@ -32,8 +50,8 @@ export function analyze(text) {
   let style = 'none';
   if (upper + lower > 0) style = lower === 0 ? 'upper' : upper === 0 ? 'lower' : 'mixed';
   return {
-    chars,
-    charsNoSpaces: chars - spaces,
+    chars: countChars(text),
+    charsNoSpaces: countChars(text, true),
     words: trimmed ? trimmed.split(/\s+/).length : 0,
     lines,
     letters,

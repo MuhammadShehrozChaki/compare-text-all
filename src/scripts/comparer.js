@@ -1,6 +1,7 @@
 import './linenumbers.js';
 import { compareTexts, toUnifiedText, countWords, splitLines } from '../lib/diff.js';
 import { formatJson } from '../lib/format.js';
+import { countChars } from '../lib/count.js';
 
 const MAX_CHARS = 3_000_000;
 
@@ -76,7 +77,7 @@ function init(root) {
       if (!c) continue;
       const v = ta.value;
       const lines = splitLines(v).length;
-      c.textContent = `${lines.toLocaleString()} ${lines === 1 ? 'line' : 'lines'} · ${countWords(v).toLocaleString()} words · ${v.length.toLocaleString()} chars`;
+      c.textContent = `${lines.toLocaleString()} ${lines === 1 ? 'line' : 'lines'} · ${countWords(v).toLocaleString()} words · ${countChars(v).toLocaleString()} chars`;
     }
   }
 
@@ -222,6 +223,7 @@ function init(root) {
     // side: {n,text,segs} | null
     const num = el('span', 'ln', side ? String(side.n) : '');
     const txt = el('span', 'txt');
+    txt.dir = 'auto';
     if (kind && side) txt.append(el('span', 'sr-only', kind === 'del' ? 'Removed: ' : 'Added: '));
     if (side) appendSegs(txt, side.segs, side.text, markClass);
     if (kind) txt.dataset.mark = kind === 'del' ? '−' : '+';
@@ -235,7 +237,7 @@ function init(root) {
     const head = el('div', 'diff-row diff-head');
     head.append(el('span', 'ln'), el('span', 'txt', 'Original'), el('span', 'ln'), el('span', 'txt', 'Changed'));
     wrap.append(head);
-    for (const r of rows) {
+    function addRow(r, ref) {
       const row = el('div', `diff-row row-${r.type}`);
       const delKind = r.type === 'del' || r.type === 'change' ? 'del' : null;
       const addKind = r.type === 'add' || r.type === 'change' ? 'add' : null;
@@ -246,33 +248,101 @@ function init(root) {
       if (addKind) t2.classList.add('is-add');
       else if (!r.right) t2.classList.add('is-empty');
       row.append(ln1, t1, ln2, t2);
-      wrap.append(row);
+      wrap.insertBefore(row, ref || null);
+      return row;
     }
+    appendPaged(wrap, rows, addRow);
     return wrap;
+  }
+
+  /** Long runs of unchanged lines collapse into one button, so a 20,000 line file stays fast and the changes stay in view. */
+  const FOLD_CONTEXT = 3;
+  const FOLD_MIN = 6;
+  function appendFolded(wrap, rows, addRow, edge = { first: true, last: true }) {
+    let i = 0;
+    while (i < rows.length) {
+      if (rows[i].type !== 'equal') { addRow(rows[i++]); continue; }
+      let j = i;
+      while (j < rows.length && rows[j].type === 'equal') j++;
+      const keepHead = i === 0 && edge.first ? 0 : FOLD_CONTEXT;
+      const keepTail = j === rows.length && edge.last ? 0 : FOLD_CONTEXT;
+      const hidden = j - i - keepHead - keepTail;
+      if (hidden < FOLD_MIN) {
+        for (let k = i; k < j; k++) addRow(rows[k]);
+      } else {
+        for (let k = i; k < i + keepHead; k++) addRow(rows[k]);
+        const fold = el('div', 'diff-fold');
+        const btn = el('button', 'btn btn-ghost btn-sm', `Show ${hidden.toLocaleString()} unchanged lines`);
+        btn.type = 'button';
+        const hiddenRows = rows.slice(i + keepHead, j - keepTail);
+        btn.addEventListener('click', () => {
+          let first = null;
+          for (const r of hiddenRows) { const made = addRow(r, fold); if (!first) first = made; }
+          fold.remove();
+          if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
+        });
+        fold.append(btn);
+        wrap.append(fold);
+        for (let k = j - keepTail; k < j; k++) addRow(rows[k]);
+      }
+      i = j;
+    }
+  }
+
+  /** When thousands of lines changed, nothing can fold. Render the changes in pages so the first screen is instant, and let the reader load more. */
+  const PAGE_ROWS = 400;
+  function appendPaged(wrap, rows, addRow) {
+    const ends = [];
+    let changed = 0;
+    rows.forEach((r, i) => { if (r.type !== 'equal' && ++changed % PAGE_ROWS === 0 && i + 1 < rows.length) ends.push(i + 1); });
+    if (!ends.length) { appendFolded(wrap, rows, addRow); return; }
+    ends.push(rows.length);
+    const total = changed;
+    function page(n) {
+      const start = n === 0 ? 0 : ends[n - 1];
+      appendFolded(wrap, rows.slice(start, ends[n]), addRow, { first: n === 0, last: n === ends.length - 1 });
+      if (n === ends.length - 1) return;
+      const more = el('div', 'diff-fold');
+      const left = total - (n + 1) * PAGE_ROWS;
+      const btn = el('button', 'btn btn-ghost btn-sm', `Show next ${Math.min(PAGE_ROWS, left).toLocaleString()} of ${left.toLocaleString()} remaining changes`);
+      btn.type = 'button';
+      btn.addEventListener('click', () => {
+        const before = more.previousElementSibling;
+        more.remove();
+        page(n + 1);
+        const next = before && before.nextElementSibling;
+        if (next) { next.tabIndex = -1; next.focus({ preventScroll: true }); }
+      });
+      more.append(btn);
+      wrap.append(more);
+    }
+    page(0);
   }
 
   function renderUnified(rows) {
     const wrap = el('div', 'diff diff-unified');
     wrap.setAttribute('role', 'group');
     wrap.setAttribute('aria-label', 'Unified comparison');
-    function line(oldN, newN, kind, side, markClass) {
+    function line(oldN, newN, kind, side, markClass, ref) {
       const row = el('div', `diff-row row-${kind}`);
       const txt = el('span', `txt ${kind === 'del' ? 'is-del' : kind === 'add' ? 'is-add' : ''}`);
+      txt.dir = 'auto';
       if (kind !== 'equal') txt.append(el('span', 'sr-only', kind === 'del' ? 'Removed: ' : 'Added: '));
       appendSegs(txt, side.segs, side.text, markClass);
       txt.dataset.mark = kind === 'del' ? '−' : kind === 'add' ? '+' : '';
       row.append(el('span', 'ln', oldN ?? ''), el('span', 'ln', newN ?? ''), txt);
-      wrap.append(row);
+      wrap.insertBefore(row, ref || null);
+      return row;
     }
-    for (const r of rows) {
-      if (r.type === 'equal') line(r.left.n, r.right.n, 'equal', r.right);
-      else if (r.type === 'del') line(r.left.n, '', 'del', r.left, 'mk-del');
-      else if (r.type === 'add') line('', r.right.n, 'add', r.right, 'mk-add');
-      else {
-        line(r.left.n, '', 'del', r.left, 'mk-del');
-        line('', r.right.n, 'add', r.right, 'mk-add');
-      }
+    function addRow(r, ref) {
+      if (r.type === 'equal') return line(r.left.n, r.right.n, 'equal', r.right, undefined, ref);
+      if (r.type === 'del') return line(r.left.n, '', 'del', r.left, 'mk-del', ref);
+      if (r.type === 'add') return line('', r.right.n, 'add', r.right, 'mk-add', ref);
+      const first = line(r.left.n, '', 'del', r.left, 'mk-del', ref);
+      line('', r.right.n, 'add', r.right, 'mk-add', ref);
+      return first;
     }
+    appendPaged(wrap, rows, addRow);
     return wrap;
   }
 

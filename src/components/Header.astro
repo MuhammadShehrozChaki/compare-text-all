@@ -38,3 +38,33 @@ function isCurrent(href: string) {
     </nav>
   </div>
 </header>
+
+<script>
+  // Home and Text Compare live on the same page. Make both links do something visible:
+  // scroll to the right place and move the active marker.
+  const nav = document.querySelector('.main-nav');
+  const home = nav?.querySelector('a[href="/"]');
+  const tool = nav?.querySelector('a[href="/#tool"]');
+  if (nav && home && tool && location.pathname === '/') {
+    const behavior = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') as ScrollBehavior;
+    const setActive = (which: 'home' | 'tool') => {
+      home.removeAttribute('aria-current');
+      tool.removeAttribute('aria-current');
+      (which === 'tool' ? tool : home).setAttribute('aria-current', 'page');
+    };
+    if (location.hash === '#tool') setActive('tool');
+    home.addEventListener('click', (e) => {
+      e.preventDefault();
+      history.pushState(null, '', '/');
+      window.scrollTo({ top: 0, behavior: behavior() });
+      setActive('home');
+    });
+    tool.addEventListener('click', (e) => {
+      e.preventDefault();
+      history.pushState(null, '', '/#tool');
+      document.getElementById('tool')?.scrollIntoView({ behavior: behavior(), block: 'start' });
+      setActive('tool');
+    });
+    window.addEventListener('popstate', () => setActive(location.hash === '#tool' ? 'tool' : 'home'));
+  }
+</script>

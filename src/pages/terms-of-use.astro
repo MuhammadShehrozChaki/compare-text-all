@@ -57,7 +57,7 @@ const crumbs = [
       <p>We may update these terms or change, suspend, or discontinue any part of the website at any time. Continued use after changes means you accept the updated terms.</p>
 
       <h2>Contact</h2>
-      <p>Questions about these terms? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+      <p>Questions about these terms? {CONTACT_EMAIL ? <>Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</> : <>Visit the <a href="/contact">contact page</a>.</>}</p>
     </div>
   </div>
 </BaseLayout>
