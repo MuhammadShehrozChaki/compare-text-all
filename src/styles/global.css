@@ -400,3 +400,6 @@ html.is-navigating { cursor: progress; }
 .form-status { margin: 0; min-height: 1.6em; }
 .form-status.is-ok { color: var(--add-text); }
 .form-status.is-error { color: var(--del-text); }
+
+/* Logo mark in the header */
+.brand-mark { display: block; width: 36px; height: auto; flex: none; }

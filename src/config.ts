@@ -1,6 +1,6 @@
 // Central site configuration. Edit values here.
 
-export const SITE_NAME = 'Toolzen';
+export const SITE_NAME = 'TextDiff';
 
 // Public contact address. Set PUBLIC_CONTACT_EMAIL at build time (e.g. hello@yourdomain.com).
 // While empty, no email address is shown and the legal pages point to the contact page only.
