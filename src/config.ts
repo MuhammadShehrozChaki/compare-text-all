@@ -2,8 +2,9 @@
 
 export const SITE_NAME = 'Toolzen';
 
-// PLACEHOLDER: replace with your real contact address before launch.
-export const CONTACT_EMAIL = 'contact@your-domain.example';
+// Public contact address. Set PUBLIC_CONTACT_EMAIL at build time (e.g. hello@yourdomain.com).
+// While empty, no email address is shown and the legal pages point to the contact page only.
+export const CONTACT_EMAIL: string = String(import.meta.env.PUBLIC_CONTACT_EMAIL || '').trim();
 
 // Google AdSense (optional, disabled by default). To enable later, set the environment
 // variable PUBLIC_ADSENSE_CLIENT (e.g. ca-pub-1234567890123456) at build time.

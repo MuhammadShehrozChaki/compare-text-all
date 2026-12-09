@@ -10,7 +10,7 @@ ok = True
 def check(name, cond, detail=""):
     global ok; ok &= bool(cond); print(("PASS " if cond else "FAIL ") + name + (f"  [{detail}]" if not cond else ""))
 def nums(pg, sel):
-    return pg.eval_on_selector(sel, "t => [...t.closest('.editor-wrap').querySelectorAll('.gutter-inner > div')].map(d => d.textContent)")
+    return pg.eval_on_selector(sel, "t => t.closest('.editor-wrap').querySelector('.gutter-inner').innerText.split('\\n')")
 try:
   with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome"); pg = b.new_page(viewport={"width":1300,"height":900})

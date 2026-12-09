@@ -67,14 +67,22 @@ function enhance(ta) {
       }
     }
 
-    const out = document.createDocumentFragment();
-    for (let i = 0; i < lines.length; i++) {
-      const d = document.createElement('div');
-      d.textContent = String(i + 1);
-      if (heights && heights[i] > lineHeight + 0.5) d.style.height = heights[i] + 'px';
-      out.appendChild(d);
+    if (heights && heights.some((h) => h > lineHeight + 0.5)) {
+      // Some lines wrap: one block per line so each number can take its line's height.
+      const out = document.createDocumentFragment();
+      for (let i = 0; i < lines.length; i++) {
+        const d = document.createElement('div');
+        d.textContent = String(i + 1);
+        if (heights[i] > lineHeight + 0.5) d.style.height = heights[i] + 'px';
+        out.appendChild(d);
+      }
+      inner.replaceChildren(out);
+    } else {
+      // Nothing wraps: a single text node is far cheaper for very long inputs.
+      let t = '1';
+      for (let i = 2; i <= lines.length; i++) t += '\n' + i;
+      inner.replaceChildren(document.createTextNode(t));
     }
-    inner.replaceChildren(out);
     sync();
   }
 

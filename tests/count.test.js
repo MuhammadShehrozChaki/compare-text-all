@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { analyze, countOccurrences } from '../src/lib/count.js';
+import { analyze, countOccurrences, countChars } from '../src/lib/count.js';
 
 test('analyze counts capital and small letters', () => {
   const a = analyze('Hello World 123!');
@@ -40,4 +40,15 @@ test('countOccurrences', () => {
   assert.equal(countOccurrences('Apple apple', 'A', true), 1);
   assert.equal(countOccurrences('1 22 333', '3'), 3);
   assert.equal(countOccurrences('abc', ''), 0);
+});
+
+test('countChars counts what a person sees: emoji, flags and accents count once', () => {
+  assert.equal(countChars('abc'), 3);
+  assert.equal(countChars('🚀'), 1);
+  assert.equal(countChars('👨‍👩‍👧'), 1);
+  assert.equal(countChars('🇵🇰'), 1);
+  assert.equal(countChars('é'), 1);
+  assert.equal(countChars('a b', true), 2);
+  assert.equal(analyze('Launch 🚀 day').chars, 12);
+  assert.equal(analyze('Launch 🚀 day').charsNoSpaces, 10);
 });
