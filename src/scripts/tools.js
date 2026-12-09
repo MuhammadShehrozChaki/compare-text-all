@@ -1,3 +1,4 @@
+import './linenumbers.js';
 import { analyze, countOccurrences } from '../lib/count.js';
 
 const fmt = (n) => n.toLocaleString();

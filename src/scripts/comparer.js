@@ -1,3 +1,4 @@
+import './linenumbers.js';
 import { compareTexts, toUnifiedText, countWords, splitLines } from '../lib/diff.js';
 import { formatJson } from '../lib/format.js';
 
