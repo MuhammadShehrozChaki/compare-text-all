@@ -11,7 +11,7 @@ const description =
 
 const faqs = [
   {
-    question: 'Is Toolzen free to use?',
+    question: 'Is TextDiff free to use?',
     answer: 'Yes. The text comparison tool is free, and you do not need to register or create an account.',
   },
   {
@@ -43,7 +43,7 @@ const faqs = [
   path="/"
   jsonLd={[
     ...websiteLd(),
-    webAppLd({ name: 'Toolzen', path: '/', description }),
+    webAppLd({ name: 'TextDiff', path: '/', description }),
     faqLd(faqs),
   ]}
 >
@@ -112,7 +112,7 @@ const faqs = [
     <section class="section prose" aria-labelledby="works-title">
       <h2 id="works-title">How the text comparison works</h2>
       <p>
-        Toolzen splits both texts into lines and finds the longest run of lines they have in common. Whatever is left over is marked as added or removed.
+        TextDiff splits both texts into lines and finds the longest run of lines they have in common. Whatever is left over is marked as added or removed.
         Where a removed line and an added line are similar, they are paired as a changed line and the exact words or characters that differ are highlighted inside it.
         The whole process runs in your browser, so your text never leaves your device.
       </p>

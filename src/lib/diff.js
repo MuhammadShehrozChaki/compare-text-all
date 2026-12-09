@@ -1,4 +1,4 @@
-// Diff engine for Toolzen. Pure JavaScript, no dependencies, runs in the browser and Node.
+// Diff engine for TextDiff. Pure JavaScript, no dependencies, runs in the browser and Node.
 // Algorithm: Myers O(ND) shortest edit script, with common prefix/suffix trimming.
 
 const MAX_EDIT_DISTANCE = 3000; // above this we fall back to "replace everything" for the region
@@ -357,7 +357,7 @@ export function toUnifiedText(result, meta = {}) {
   if (options.ignoreCase) flags.push('ignore capitalization');
   if (options.ignoreBlankLines) flags.push('ignore blank lines');
   const out = [];
-  out.push(`${meta.title || 'Toolzen results'}`);
+  out.push(`${meta.title || 'TextDiff results'}`);
   if (meta.date) out.push(`Generated: ${meta.date}`);
   out.push(`Compare level: ${options.level}${flags.length ? ` | Options: ${flags.join(', ')}` : ''}`);
   out.push(

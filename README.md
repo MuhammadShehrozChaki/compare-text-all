@@ -1,4 +1,4 @@
-# Toolzen
+# TextDiff
 
 Free online text and code comparison tool with an SEO blog. Static site built with [Astro](https://astro.build): no backend, no database, no accounts. The diff runs in the browser.
 
