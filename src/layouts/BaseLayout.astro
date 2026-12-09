@@ -76,11 +76,31 @@ const robots = !SITE_CONFIGURED ? 'noindex, nofollow' : noindex ? 'noindex, foll
     }
   </head>
   <body>
+    <div class="nav-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to main content</a>
     <Header currentPath={path} />
     <main id="main">
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        function clear() {
+          root.classList.remove('is-navigating');
+          document.querySelectorAll('a.is-pending').forEach(function (a) { a.classList.remove('is-pending'); });
+        }
+        window.addEventListener('pageshow', clear);
+        document.addEventListener('click', function (e) {
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          var a = e.target.closest && e.target.closest('a[href]');
+          if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+          var u = new URL(a.href, location.href);
+          if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
+          a.classList.add('is-pending');
+          root.classList.add('is-navigating');
+        });
+      })();
+    </script>
   </body>
 </html>

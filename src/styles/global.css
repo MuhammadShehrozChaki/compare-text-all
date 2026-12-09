@@ -363,3 +363,40 @@ p, li, dd { text-wrap: pretty; }
   .panel-head { min-height: 62px; }
   .main-nav a { padding: 11px 10px; }
 }
+
+/* Footer: tighter, darker links. */
+.site-footer { margin-top: 40px; padding-top: 20px; }
+.footer-inner { gap: 12px 40px; align-items: flex-start; }
+.footer-title { margin-bottom: 2px; }
+.footer-links { gap: 0 20px; max-width: 640px; }
+.footer-links a { color: var(--text); padding: 4px 0; }
+.footer-links a:hover { color: var(--accent-dark); }
+.footer-bottom { padding-top: 6px; padding-bottom: 14px; }
+@media (max-width: 760px) {
+  .site-footer { margin-top: 32px; }
+  .footer-links a { padding: 10px 0; }
+}
+
+/* Click feedback: the pressed link dims, then a progress bar runs until the next page arrives. */
+a:active { opacity: .65; }
+a.is-pending { color: var(--accent-dark); text-decoration: underline; }
+.nav-progress { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; opacity: 0; pointer-events: none; z-index: 100; }
+html.is-navigating .nav-progress { opacity: 1; transform: scaleX(.85); transition: transform 6s cubic-bezier(.1, .6, .2, 1), opacity .1s; }
+html.is-navigating { cursor: progress; }
+@media (prefers-reduced-motion: reduce) { html.is-navigating .nav-progress { transform: scaleX(1); transition: opacity .1s; } }
+
+/* Contact form */
+.contact-form { display: grid; gap: 18px; margin: 1.2em 0 2em; max-width: 560px; }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 600; }
+.field .req { font-weight: 400; color: var(--muted); font-size: .88rem; }
+.field input, .field textarea { font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 9px; background: #fff; color: var(--text); min-height: 44px; }
+.field textarea { resize: vertical; min-height: 140px; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px #e0e2ff; }
+.field [aria-invalid="true"] { border-color: var(--del-text); }
+.field-error { margin: 0; color: var(--del-text); font-size: .92rem; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-actions { display: flex; }
+.form-status { margin: 0; min-height: 1.6em; }
+.form-status.is-ok { color: var(--add-text); }
+.form-status.is-error { color: var(--del-text); }
