@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { breadcrumbLd } from '../lib/seo';
+import ContactForm from '../components/ContactForm.astro';
 import { CONTACT_EMAIL } from '../config';
 
 const crumbs = [
@@ -20,19 +21,12 @@ const crumbs = [
     <Breadcrumbs items={crumbs} />
     <div class="page-head">
       <h1>Contact</h1>
-      <p>{CONTACT_EMAIL ? 'Questions, feedback or a bug to report? Send us an email.' : 'Questions, feedback or a bug to report?'}</p>
+      <p>Questions, feedback or a bug to report? Send us a message. All three fields are required.</p>
     </div>
     <div class="prose">
-      {CONTACT_EMAIL ? (
-        <div class="contact-box">
-          <p class="muted">Email</p>
-          <p class="contact-email"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-        </div>
-      ) : (
-        <div class="contact-box">
-          <p class="muted">Email</p>
-          <p>The contact address is not published yet. Please check back soon.</p>
-        </div>
+      <ContactForm />
+      {CONTACT_EMAIL && (
+        <p class="muted">You can also write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
       )}
       <h2>Helpful details to include</h2>
       <ul>
@@ -41,7 +35,7 @@ const crumbs = [
         <li>What you expected to happen and what happened instead.</li>
       </ul>
       <p>
-        Please do not email sensitive documents. If you are reporting a problem with a comparison, a short, non-confidential example is enough to reproduce most issues.
+        Please do not send sensitive documents. If you are reporting a problem with a comparison, a short, non-confidential example is enough to reproduce most issues.
       </p>
     </div>
   </div>

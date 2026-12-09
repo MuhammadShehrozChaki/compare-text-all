@@ -1,0 +1,110 @@
+---
+import { CONTACT_FORM_TO } from '../config';
+---
+
+<form
+  class="contact-form"
+  method="post"
+  action={`https://formsubmit.co/${CONTACT_FORM_TO}`}
+  data-contact-form
+  data-endpoint={`https://formsubmit.co/ajax/${CONTACT_FORM_TO}`}
+  novalidate
+>
+  <div class="field">
+    <label for="cf-name">Name <span class="req">(required)</span></label>
+    <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="cf-name-err" />
+    <p class="field-error" id="cf-name-err" hidden></p>
+  </div>
+  <div class="field">
+    <label for="cf-email">Email <span class="req">(required)</span></label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="cf-email-err" />
+    <p class="field-error" id="cf-email-err" hidden></p>
+  </div>
+  <div class="field">
+    <label for="cf-message">Message <span class="req">(required)</span></label>
+    <textarea id="cf-message" name="message" rows="6" maxlength="5000" required aria-describedby="cf-message-err"></textarea>
+    <p class="field-error" id="cf-message-err" hidden></p>
+  </div>
+
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <input type="hidden" name="_subject" value="New message from the Toolzen contact form" />
+  <input type="hidden" name="_template" value="table" />
+  <input type="hidden" name="_captcha" value="false" />
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary" data-submit>Send message</button>
+  </div>
+  <p class="form-status" role="status" aria-live="polite" data-status></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const fields = ['name', 'email', 'message'].map((n) => {
+      const input = form.elements.namedItem(n) as HTMLInputElement | HTMLTextAreaElement;
+      return { name: n, input, err: form.querySelector<HTMLElement>('#' + input.id + '-err')! };
+    });
+    const messages: Record<string, string> = {
+      name: 'Please enter your name.',
+      email: 'Please enter a valid email address, like name@example.com.',
+      message: 'Please write a message.',
+    };
+    const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+    function setError(f: (typeof fields)[number], text: string) {
+      f.err.textContent = text;
+      f.err.hidden = !text;
+      if (text) f.input.setAttribute('aria-invalid', 'true');
+      else f.input.removeAttribute('aria-invalid');
+    }
+    function check(f: (typeof fields)[number]) {
+      const v = f.input.value.trim();
+      const bad = !v || (f.name === 'email' && !emailOk(v));
+      setError(f, bad ? messages[f.name] : '');
+      return !bad;
+    }
+    fields.forEach((f) => {
+      f.input.addEventListener('blur', () => { if (f.input.value) check(f); });
+      f.input.addEventListener('input', () => { if (f.input.hasAttribute('aria-invalid')) check(f); });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      status.className = 'form-status';
+      const results = fields.map(check);
+      const firstBad = fields[results.indexOf(false)];
+      if (firstBad) { firstBad.input.focus(); return; }
+
+      const body: Record<string, string> = {};
+      new FormData(form).forEach((v, k) => { body[k] = String(v); });
+      if (body._honey) { form.reset(); return; }
+      delete body._honey;
+
+      submit.disabled = true;
+      submit.textContent = 'Sending…';
+      form.setAttribute('aria-busy', 'true');
+      try {
+        const res = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !(data.success === true || data.success === 'true')) throw new Error('send failed');
+        form.reset();
+        status.className = 'form-status is-ok';
+        status.textContent = 'Thank you. Your message was sent. We will reply to the email address you gave.';
+      } catch {
+        status.className = 'form-status is-error';
+        status.textContent = 'Your message could not be sent. Your text is still in the form. Please try again in a moment.';
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'Send message';
+        form.removeAttribute('aria-busy');
+      }
+    });
+  }
+</script>

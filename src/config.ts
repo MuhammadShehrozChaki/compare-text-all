@@ -6,6 +6,11 @@ export const SITE_NAME = 'Toolzen';
 // While empty, no email address is shown and the legal pages point to the contact page only.
 export const CONTACT_EMAIL: string = String(import.meta.env.PUBLIC_CONTACT_EMAIL || '').trim();
 
+// Where contact form messages are delivered. The form posts to FormSubmit (formsubmit.co), which
+// forwards each message to this address. The first message triggers a one-time activation email.
+// Override with PUBLIC_CONTACT_FORM_TO at build time.
+export const CONTACT_FORM_TO: string = String(import.meta.env.PUBLIC_CONTACT_FORM_TO || 'muhammadshehrozchaki@gmail.com').trim();
+
 // Google AdSense (optional, disabled by default). To enable later, set the environment
 // variable PUBLIC_ADSENSE_CLIENT (e.g. ca-pub-1234567890123456) at build time.
 // While empty, no ad script is loaded and no ad containers are rendered.
