@@ -431,3 +431,12 @@ html.is-navigating { cursor: progress; }
 /* Bigger logo and name in the header. */
 .brand { font-size: 1.35rem; gap: 12px; }
 .brand-mark { width: 44px; }
+
+/* Nav tabs in the logo colours: tinted blue-to-green on hover, the same gradient as the primary button on the current page. */
+.main-nav a:hover { color: var(--brand-blue-deep); background: linear-gradient(90deg, rgba(22, 129, 237, .10), rgba(42, 162, 92, .10)); }
+.main-nav a:active { color: var(--brand-blue-deep); background: linear-gradient(90deg, rgba(22, 129, 237, .20), rgba(42, 162, 92, .20)); }
+.main-nav a[aria-current="page"] { color: #fff; background: linear-gradient(90deg, #0f6fd0, #1a7f4b); box-shadow: 0 4px 12px rgba(22, 129, 237, .22); }
+.main-nav a[aria-current="page"]:hover { color: #fff; background: linear-gradient(90deg, #0b5fb5, #17794a); }
+.main-nav a[aria-current="page"]:active { color: #fff; background: linear-gradient(90deg, #0a56a3, #146a40); }
+.main-nav a:focus-visible { outline-color: var(--brand-blue); }
+.nav-progress { background: linear-gradient(90deg, var(--brand-blue), var(--brand-green)); }
