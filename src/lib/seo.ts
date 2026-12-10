@@ -60,6 +60,7 @@ export function websiteLd() {
       '@type': 'Organization',
       name: SITE_NAME,
       url: absUrl('/'),
+      logo: absUrl('/icon-512.png'),
     },
   ];
 }
