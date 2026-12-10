@@ -67,18 +67,51 @@ function init(root) {
     if (all) all.hidden = left.value === '' && right.value === '';
   }
 
-  function updateCounts() {
+  function writeCount(ta, key) {
+    const c = root.querySelector(`[data-count="${key}"]`);
+    if (!c) return;
+    const v = ta.value;
+    const lines = splitLines(v).length;
+    c.textContent = `${lines.toLocaleString()} ${lines === 1 ? 'line' : 'lines'} · ${countWords(v).toLocaleString()} words · ${countChars(v).toLocaleString()} chars`;
+  }
+
+  // Typing recounts only the box that changed; in a long text the count waits for a pause so keystrokes stay instant.
+  const LARGE_TEXT = 50_000;
+  const countTimers = {};
+  function updateCounts(e) {
     updateClearButtons();
     for (const [ta, key] of [
       [left, 'original'],
       [right, 'modified'],
     ]) {
-      const c = root.querySelector(`[data-count="${key}"]`);
-      if (!c) continue;
-      const v = ta.value;
-      const lines = splitLines(v).length;
-      c.textContent = `${lines.toLocaleString()} ${lines === 1 ? 'line' : 'lines'} · ${countWords(v).toLocaleString()} words · ${countChars(v).toLocaleString()} chars`;
+      if (e && e.target !== ta) continue;
+      clearTimeout(countTimers[key]);
+      if (e && ta.value.length > LARGE_TEXT) countTimers[key] = setTimeout(() => writeCount(ta, key), 250);
+      else writeCount(ta, key);
     }
+  }
+
+  /** Long comparisons take a moment: show it on the button and let the page paint before the work starts. */
+  function runWithBusy(btn) {
+    if (left.value.length + right.value.length < 200_000) {
+      run({ scroll: true });
+      return;
+    }
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = 'Comparing…';
+    requestAnimationFrame(() =>
+      setTimeout(() => {
+        try {
+          run({ scroll: true });
+        } finally {
+          btn.disabled = false;
+          btn.removeAttribute('aria-busy');
+          btn.textContent = label;
+        }
+      }, 0),
+    );
   }
 
   function getOptions() {
@@ -429,7 +462,7 @@ function init(root) {
     if (!btn || btn.disabled) return;
     switch (btn.dataset.action) {
       case 'compare':
-        run({ scroll: true });
+        runWithBusy(btn);
         break;
       case 'swap':
         swap(btn);
@@ -464,7 +497,8 @@ function init(root) {
     ta.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
         e.preventDefault();
-        run({ scroll: true });
+        const cmp = root.querySelector('button[data-action="compare"]');
+        if (cmp && !cmp.disabled) runWithBusy(cmp);
       }
     });
   }

@@ -6,6 +6,11 @@ const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segme
 
 /** Characters as a person sees them: an emoji, a flag or a letter with accents counts once. */
 export function countChars(text, skipSpaces = false) {
+  // Plain ASCII: every character is one grapheme except CRLF, which is one. Far faster than the segmenter on long texts.
+  if (/^[\x00-\x7F]*$/.test(text)) {
+    if (skipSpaces) return text.replace(/\s+/g, '').length;
+    return text.length - (text.match(/\r\n/g) || []).length;
+  }
   let n = 0;
   if (segmenter) {
     for (const { segment } of segmenter.segment(text)) {
