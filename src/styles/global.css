@@ -440,3 +440,6 @@ html.is-navigating { cursor: progress; }
 .main-nav a[aria-current="page"]:active { color: #fff; background: linear-gradient(90deg, #0a56a3, #146a40); }
 .main-nav a:focus-visible { outline-color: var(--brand-blue); }
 .nav-progress { background: linear-gradient(90deg, var(--brand-blue), var(--brand-green)); }
+
+/* Very long inputs (over 4,000 lines) scroll sideways instead of wrapping, so the line numbers stay aligned. */
+.editor.editor-nowrap { white-space: pre; overflow-wrap: normal; overflow-x: auto; }

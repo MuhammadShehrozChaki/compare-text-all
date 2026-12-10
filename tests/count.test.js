@@ -52,3 +52,17 @@ test('countChars counts what a person sees: emoji, flags and accents count once'
   assert.equal(analyze('Launch 🚀 day').chars, 12);
   assert.equal(analyze('Launch 🚀 day').charsNoSpaces, 10);
 });
+
+test('countChars ASCII fast path matches the grapheme segmenter', () => {
+  const seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+  const slow = (t, skip) => [...seg.segment(t)].filter(({ segment }) => !(skip && /^\s+$/u.test(segment))).length;
+  const samples = ['', 'a\r\nb', 'a\n\r b', '\r\n\r\n', 'tab\there  two  spaces', 'line one\r\nline two\nline three\r', 'x'.repeat(5000)];
+  let rnd = 7;
+  let mixed = '';
+  for (let i = 0; i < 3000; i++) { rnd = (rnd * 1103515245 + 12345) % 2147483648; mixed += String.fromCharCode(rnd % 128); }
+  samples.push(mixed);
+  for (const t of samples) {
+    assert.equal(countChars(t), slow(t, false), JSON.stringify(t.slice(0, 20)));
+    assert.equal(countChars(t, true), slow(t, true), JSON.stringify(t.slice(0, 20)));
+  }
+});

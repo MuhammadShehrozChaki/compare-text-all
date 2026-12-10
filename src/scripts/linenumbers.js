@@ -4,6 +4,8 @@
 
 const valueDesc = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
 const MAX_MEASURED_LINES = 4000;
+// Above this many characters the gutter updates after a short pause in typing instead of on every keystroke.
+const LARGE_TEXT = 100_000;
 
 function enhance(ta) {
   if (ta.closest('.editor-wrap')) return;
@@ -25,7 +27,13 @@ function enhance(ta) {
   wrap.appendChild(mirror);
 
   let queued = false;
+  let idleTimer = 0;
   const schedule = () => {
+    if (valueDesc.get.call(ta).length > LARGE_TEXT) {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(render, 300);
+      return;
+    }
     if (queued) return;
     queued = true;
     requestAnimationFrame(() => {
@@ -35,9 +43,15 @@ function enhance(ta) {
   };
 
   function render() {
+    const lines = ta.value.split('\n');
+    // Too many lines to measure wrapping: stop wrapping instead, so every number stays beside its line.
+    const noWrap = lines.length > MAX_MEASURED_LINES;
+    if (ta.classList.contains('editor-nowrap') !== noWrap) {
+      ta.classList.toggle('editor-nowrap', noWrap);
+      ta.setAttribute('wrap', noWrap ? 'off' : 'soft');
+    }
     const cs = getComputedStyle(ta);
     const lineHeight = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
-    const lines = ta.value.split('\n');
     const digits = String(lines.length).length;
 
     gutter.style.width = Math.max(2, digits) + 'ch';
@@ -48,7 +62,8 @@ function enhance(ta) {
     // Measure wrapped height of each line only when the textarea wraps text.
     let heights = null;
     const wraps = cs.whiteSpace !== 'pre' && cs.whiteSpace !== 'nowrap';
-    if (wraps && lines.length <= MAX_MEASURED_LINES) {
+    // A single line needs no measuring: it only ever shows the number 1.
+    if (wraps && lines.length > 1 && lines.length <= MAX_MEASURED_LINES) {
       const width = ta.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       if (width > 0) {
         mirror.style.width = width + 'px';
