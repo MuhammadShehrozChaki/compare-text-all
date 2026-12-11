@@ -72,7 +72,7 @@ function init(root) {
     if (!c) return;
     const v = ta.value;
     const lines = splitLines(v).length;
-    c.textContent = `${lines.toLocaleString()} ${lines === 1 ? 'line' : 'lines'} · ${countWords(v).toLocaleString()} words · ${countChars(v).toLocaleString()} chars`;
+    c.textContent = `${lines.toLocaleString()} ${lines === 1 ? 'line' : 'lines'}, ${countWords(v).toLocaleString()} words, ${countChars(v).toLocaleString()} chars`;
   }
 
   // Typing recounts only the box that changed; in a long text the count waits for a pause so keystrokes stay instant.
