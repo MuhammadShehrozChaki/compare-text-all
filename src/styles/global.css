@@ -443,3 +443,10 @@ html.is-navigating { cursor: progress; }
 
 /* Very long inputs (over 4,000 lines) scroll sideways instead of wrapping, so the line numbers stay aligned. */
 .editor.editor-nowrap { white-space: pre; overflow-wrap: normal; overflow-x: auto; }
+
+/* Polish from a Hallmark/unslop audit: no stray sideways scroll, quieter labels, steady numbers, outline focus rings */
+html, body { overflow-x: clip; }
+.options legend { text-transform: none; letter-spacing: normal; font-size: .85rem; }
+.stat-value, .toc-title, .footer-title, .facts dt { font-weight: 600; }
+.panel-count, .stat-value, .stat-label, .stat-detail { font-variant-numeric: tabular-nums; }
+.field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 1px; box-shadow: none; }

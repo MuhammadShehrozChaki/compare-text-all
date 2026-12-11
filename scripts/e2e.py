@@ -30,7 +30,7 @@ try:
 
     # 1 homepage
     page.goto(BASE + "/"); page.wait_for_selector('[data-comparer][data-ready="true"]')
-    check("1 homepage loads with exact H1", page.inner_text("h1") == "Compare Text Online – Find Differences Instantly")
+    check("1 homepage loads with exact H1", page.inner_text("h1") == "Compare Text Online: Find Differences Instantly")
     check("1b trust message", "Free to use • No registration required • Works in your browser" in page.inner_text(".trust"))
     box = page.locator("#text-original").bounding_box(); 
     check("1c tool visible above the fold (1440x900)", box and box["y"] + 120 < 900, str(box))
