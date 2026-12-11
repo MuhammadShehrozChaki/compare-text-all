@@ -51,6 +51,8 @@ export function websiteLd() {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: SITE_NAME,
+      // The domain is gotextdiff.com; these tell Google both names belong to this site.
+      alternateName: ['GoTextDiff', 'gotextdiff.com'],
       url: absUrl('/'),
       description: 'Free online text tools: compare text and code, check capital and small letters, and count characters.',
       inLanguage: 'en',

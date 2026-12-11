@@ -12,6 +12,7 @@ npm run build      # static output in dist/
 npm run preview    # serve the production build
 python3 scripts/e2e-compare.py   # optional browser tests (needs Playwright + Chrome)
 python3 scripts/e2e-tools.py
+npm run indexnow   # after a deploy: tell Bing/Yandex (IndexNow) that the sitemap's pages changed
 ```
 
 ## Configure before launch
