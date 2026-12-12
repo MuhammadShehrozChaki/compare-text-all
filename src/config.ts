@@ -8,7 +8,8 @@ export const CONTACT_EMAIL: string = String(import.meta.env.PUBLIC_CONTACT_EMAIL
 
 // Where contact form messages are delivered. The form posts to FormSubmit (formsubmit.co), which
 // forwards each message to this address. The first message triggers a one-time activation email.
-// Override with PUBLIC_CONTACT_FORM_TO at build time.
+// That email also gives a random form ID; set it here (or in PUBLIC_CONTACT_FORM_TO) instead of the
+// address so the address is not visible in the page source.
 export const CONTACT_FORM_TO: string = String(import.meta.env.PUBLIC_CONTACT_FORM_TO || 'muhammadshehrozchaki@gmail.com').trim();
 
 // Google AdSense (optional, disabled by default). To enable later, set the environment
