@@ -1,5 +1,5 @@
 ---
-import { CONTACT_FORM_TO } from '../config';
+import { CONTACT_FORM_TO, absUrl } from '../config';
 ---
 
 <form
@@ -29,6 +29,8 @@ import { CONTACT_FORM_TO } from '../config';
   <input type="hidden" name="_subject" value="New message from the TextDiff contact form" />
   <input type="hidden" name="_template" value="table" />
   <input type="hidden" name="_captcha" value="false" />
+  <!-- Where FormSubmit sends visitors after a plain (no JavaScript) post. -->
+  <input type="hidden" name="_next" value={absUrl('/contact/submitted')} />
 
   <div class="form-actions">
     <button type="submit" class="btn btn-primary" data-submit>Send message</button>
@@ -107,7 +109,9 @@ import { CONTACT_FORM_TO } from '../config';
         const data = await res.json().catch(() => ({}));
         if (res.ok && String(data.success) === 'true') {
           form.reset();
-          showStatus('ok', 'Thank you. Your message has been sent, and we will get back to you at the email address you gave.');
+          showStatus('ok', 'Thank you. Your message has been sent.');
+          location.assign('/contact/submitted');
+          return;
         } else {
           showStatus('error', FAILED);
         }
