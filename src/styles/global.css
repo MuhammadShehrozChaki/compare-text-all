@@ -450,25 +450,3 @@ html, body { overflow-x: clip; }
 .stat-value, .toc-title, .footer-title, .facts dt { font-weight: 600; }
 .panel-count, .stat-value, .stat-label, .stat-detail { font-variant-numeric: tabular-nums; }
 .field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 1px; box-shadow: none; }
-
-/* Wider pages and boxes that follow the screen height, so the tool and its buttons fit without scrolling */
-.container { max-width: 1280px; }
-.container-narrow { max-width: 960px; }
-.prose { max-width: 860px; }
-.prose p, .prose li { max-width: 72ch; }
-.article-body p, .article-body li { max-width: 90ch; }
-.editor { height: clamp(180px, calc(100vh - 470px), 600px); height: clamp(180px, calc(100dvh - 470px), 600px); }
-.tool[data-tool] .editor { height: clamp(180px, calc(100vh - 400px), 520px); height: clamp(180px, calc(100dvh - 400px), 520px); }
-
-/* Alphabet and Counter: the box in the first column, the results in the second */
-@media (min-width: 900px) {
-  .tool[data-tool] { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 20px; align-items: start; }
-  .tool[data-tool] > .panel { grid-column: 1; grid-row: 1 / span 5; }
-  .tool[data-tool] > :not(.panel) { grid-column: 2; margin-top: 0; }
-  .tool[data-tool] > .verdict { margin: 0 0 12px; }
-  .tool[data-tool] > .stats { margin-top: 0; }
-  .tool[data-tool] > .find-box { margin-top: 16px; }
-}
-@media (max-width: 760px) {
-  .editor, .tool[data-tool] .editor { height: clamp(180px, 30vh, 300px); height: clamp(180px, 30dvh, 300px); }
-}
