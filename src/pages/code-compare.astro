@@ -19,6 +19,16 @@ const faqs = [
       'Code Compare works with any text-based code. It is set up for JavaScript, TypeScript, HTML, CSS, JSON, Python, PHP and SQL, and you can paste other formats as plain text.',
   },
   {
+    question: 'How do I compare two Python files online?',
+    answer:
+      'Open each file in a text editor, copy the code, and paste the old version on the left and the new version on the right. Select Python and click Compare. Indentation is always compared, so a line that moved into or out of a block shows up as a change.',
+  },
+  {
+    question: 'Is Code Compare the same as a code matcher or diff checker?',
+    answer:
+      'Yes. Code matcher, code diff checker and code difference tool are other names for the same job: matching two versions of code line by line and showing what changed.',
+  },
+  {
     question: 'Is my code uploaded anywhere?',
     answer: 'No. The comparison runs in your browser, and your code is not sent to a server.',
   },
@@ -70,6 +80,18 @@ const faqs = [
         <li>Use <em>Character</em> level to find small edits such as a changed operator or a typo in a variable name.</li>
       </ul>
       <p>Comparing prose instead of code? Use the <a href="/#tool">text comparison tool</a>.</p>
+    </section>
+
+    <section class="section prose" aria-labelledby="code-langs">
+      <h2 id="code-langs">Compare Python, JavaScript, JSON and SQL code</h2>
+      <h3>Python</h3>
+      <p>Paste two versions of a Python script or function and select Python. Leading spaces and tabs are compared exactly, so a changed indentation level, which changes what the code does in Python, is never hidden. Use Character level to spot a changed operator, such as <code>==</code> turned into <code>=</code>.</p>
+      <h3>JavaScript and TypeScript</h3>
+      <p>Compare two versions of a function, component or config file. Word level highlights a renamed variable or a changed argument inside the line, so you do not have to read the whole line twice.</p>
+      <h3>JSON</h3>
+      <p>Select JSON to pretty-print both documents and, if you like, sort their keys first. Two API responses or config files that differ only in formatting or key order then show no false differences, and the real changed values stand out.</p>
+      <h3>SQL, HTML, CSS and PHP</h3>
+      <p>Compare two queries, templates or stylesheets line by line. Turn on Ignore blank lines when one version only adds or removes empty lines.</p>
     </section>
 
     <section class="section prose" aria-labelledby="code-works">
