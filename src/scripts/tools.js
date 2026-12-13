@@ -68,6 +68,9 @@ function initCounter(root) {
     stats.replaceChildren(
       card('Characters', a.chars, 'stat-neutral'),
       card('Characters (no spaces)', a.charsNoSpaces),
+      card('Letters', a.letters),
+      card('Words', a.words),
+      card('Lines', a.lines),
     );
     const needle = find.value;
     if (!needle) {
