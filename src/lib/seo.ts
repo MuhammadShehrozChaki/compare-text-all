@@ -61,6 +61,7 @@ export function websiteLd() {
       '@context': 'https://schema.org',
       '@type': 'Organization',
       name: SITE_NAME,
+      alternateName: ['GoTextDiff', 'gotextdiff.com'],
       url: absUrl('/'),
       logo: absUrl('/icon-512.png'),
     },
