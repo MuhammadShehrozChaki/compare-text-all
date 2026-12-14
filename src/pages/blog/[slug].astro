@@ -40,7 +40,7 @@ const articleLd = {
   keywords: d.primaryKeyword,
   mainEntityOfPage: { '@type': 'WebPage', '@id': absUrl(path) },
   author: { '@type': 'Organization', name: SITE_NAME, url: absUrl('/') },
-  publisher: { '@type': 'Organization', name: SITE_NAME, url: absUrl('/') },
+  publisher: { '@type': 'Organization', '@id': absUrl('/#organization'), name: SITE_NAME, url: absUrl('/'), logo: { '@type': 'ImageObject', url: absUrl('/icon-512.png') } },
 };
 ---
 

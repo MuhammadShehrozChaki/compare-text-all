@@ -54,13 +54,18 @@ export function websiteLd() {
       // The domain is gotextdiff.com; these tell Google both names belong to this site.
       alternateName: ['GoTextDiff', 'gotextdiff.com'],
       url: absUrl('/'),
+      '@id': absUrl('/#website'),
       description: 'Free online text tools: compare text and code, check capital and small letters, and count characters.',
       inLanguage: 'en',
+      publisher: { '@id': absUrl('/#organization') },
     },
     {
       '@context': 'https://schema.org',
       '@type': 'Organization',
+      '@id': absUrl('/#organization'),
       name: SITE_NAME,
+      description: 'TextDiff is a free online tool site for comparing text and code, checking capital and small letters, and counting characters. Everything runs in the browser.',
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: absUrl('/contact') },
       alternateName: ['GoTextDiff', 'gotextdiff.com'],
       url: absUrl('/'),
       logo: absUrl('/icon-512.png'),

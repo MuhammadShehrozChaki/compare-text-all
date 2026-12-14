@@ -1,7 +1,7 @@
 ---
 title: "How to Find Differences Between Two Texts Online"
 seoTitle: "How to Find Differences Between Two Texts Online"
-description: "Discover how to find differences between two texts online. Learn how to identify added, removed, and changed words and lines."
+description: "Discover how to find differences between two texts online. Learn to spot added, removed and changed words and lines, and read the colour-coded result."
 primaryKeyword: "find differences between two texts"
 excerpt: "Learn how to spot added, removed and changed words and lines when two versions of a text look almost the same."
 publishedDate: 2026-12-09

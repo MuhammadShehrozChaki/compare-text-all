@@ -1,7 +1,7 @@
 ---
 title: "How to Compare Two Text Files Online (Free and Without Installing Software)"
 seoTitle: "How to Compare Two Text Files Online (Free, No Software)"
-description: "Learn how to compare two text files online for free. Find added, removed, and changed text without installing software."
+description: "Learn how to compare two text files online for free. Paste both versions and see added, removed and changed text at once, with no software to install."
 primaryKeyword: "compare two text files online"
 excerpt: "A step-by-step guide to comparing two versions of a document in your browser, plus when to use line, word or character comparison."
 publishedDate: 2026-12-09
