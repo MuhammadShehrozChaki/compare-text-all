@@ -1,7 +1,7 @@
 ---
 title: "How to Find Differences Between Two Texts Online"
 seoTitle: "How to Find Differences Between Two Texts Online"
-description: "Find differences between two texts online, including the ones you cannot see: lookalike letters, hidden spaces and curly quotes. Tested examples and what each setting hides."
+description: "Find differences between two texts online, including ones you cannot see: lookalike letters, hidden spaces and curly quotes. Tested examples."
 primaryKeyword: "find differences between two texts"
 excerpt: "Some differences are easy to spot. Others are a Cyrillic letter that looks like an a, or a space that is not a space. Here is how to catch both."
 publishedDate: 2026-12-09
