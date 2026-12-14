@@ -17,6 +17,10 @@ export const CONTACT_FORM_TO: string = String(import.meta.env.PUBLIC_CONTACT_FOR
 // While empty, no ad script is loaded and no ad containers are rendered.
 export const ADSENSE_CLIENT: string = import.meta.env.PUBLIC_ADSENSE_CLIENT || '';
 
+// Google Analytics 4 Measurement ID (public by design; it is visible in the page source of any site that uses GA4).
+// The tag loads only on the configured production domain, never on localhost or preview URLs.
+export const GA_ID: string = String(import.meta.env.PUBLIC_GA_ID || 'G-58XFSVG5P7').trim();
+
 // Production origin from astro.config.mjs (SITE_URL env var). Empty when no valid domain is configured.
 export const SITE_URL: string = String(import.meta.env.SITE || '').replace(/\/+$/, '');
 export const SITE_CONFIGURED: boolean = SITE_URL !== '';
