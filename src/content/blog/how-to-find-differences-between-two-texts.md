@@ -1,169 +1,103 @@
 ---
 title: "How to Find Differences Between Two Texts Online"
 seoTitle: "How to Find Differences Between Two Texts Online"
-description: "Discover how to find differences between two texts online. Learn to spot added, removed and changed words and lines, and read the colour-coded result."
+description: "Find differences between two texts online, including the ones you cannot see: lookalike letters, hidden spaces and curly quotes. Tested examples and what each setting hides."
 primaryKeyword: "find differences between two texts"
-excerpt: "Learn how to spot added, removed and changed words and lines when two versions of a text look almost the same."
+excerpt: "Some differences are easy to spot. Others are a Cyrillic letter that looks like an a, or a space that is not a space. Here is how to catch both."
 publishedDate: 2026-12-09
-image: "/images/blog/find-differences-between-two-texts.svg"
-imageAlt: "Two text documents side by side with a magnifying glass highlighting a removed word in red and an added word in green"
-ogImage: "/images/og/find-differences-between-two-texts.png"
+updatedDate: 2026-12-15
+image: "/images/blog/lookalike-characters.svg"
+imageAlt: "The word paypal written twice, where the second a is a Cyrillic letter that looks identical and is circled in red with the label different character"
+ogImage: "/images/og/lookalike-characters.png"
 related:
   - how-to-compare-two-text-files-online
+  - how-to-count-characters-in-text
 ---
 
-Have you ever received two versions of the same document and struggled to identify what changed?
+Spot-the-difference puzzles work because our eyes are good at the big picture and bad at the details. Text is the same. Two versions of a paragraph can feel identical, and a single changed character can sit in the middle of them without a sign.
 
-Maybe someone edited your article, updated a report, or revised a paragraph. Reading both versions repeatedly can make it difficult to spot every small difference.
+This page is about both kinds of difference: the ones you could find with patience, and the ones you could not find at all by looking.
 
-The easiest way to solve this problem is to use a text comparison tool.
+## The straightforward way
 
-In this guide, you will learn how to find differences between two texts online and understand the different comparison methods.
+1. Open the [TextDiff text compare tool](/).
+2. Paste the first text into **Original Text** and the second into **Changed Text**.
+3. Press **Compare**.
+4. Red is only in the original, green is only in the changed text. Everything else is the same.
 
-## Why Is It Difficult to Find Text Differences Manually?
+Nothing is uploaded. The check happens in your browser.
 
-When two texts are similar, small changes can be easy to miss.
+For ordinary edits, such as a sentence added or a number changed, that is the end of it. We covered how it works on a longer document, with a real contract clause, in the guide to [comparing two text files](/blog/how-to-compare-two-text-files-online).
 
-For example, someone might:
+## When you can see no difference but the tool does
 
-- Add a new sentence.
-- Remove an important paragraph.
-- Replace a few words.
-- Change punctuation.
-- Correct spelling.
-- Move sentences into a different order.
+Here is the more interesting case. You compare two texts that look the same, and some of it lights up. The cause is usually a character that looks like another one. We tested the common ones.
 
-If you compare both versions manually, you may overlook some of these changes.
+| What differs | What it looks like | Default result | Hidden by |
+|---|---|---|---|
+| Straight vs curly apostrophe | It's / It’s | Flagged | Nothing |
+| Cyrillic `а` instead of Latin `a` | paypal / pаypal | Flagged | Nothing |
+| Zero-width space inside a word | invoice, with an invisible character in the middle | Flagged | Nothing |
+| Letter O instead of zero | 4O7 / 407 | Flagged | Nothing |
+| Two spaces instead of one | a gap slightly wider than usual | Flagged | Ignore whitespace |
+| Non-breaking space instead of a normal space | two words that look evenly spaced | Flagged | Ignore whitespace |
+| Capital vs small letter | Hello / hello | Flagged | Ignore capitalization |
 
-A text comparison tool highlights the differences so you can review them more easily.
+In all seven cases the tool flagged the difference when no option was turned on. That is the main point: a comparison works on the real characters, not on how they look.
 
-## How to Find Differences Between Two Texts Online
+Look at the Cyrillic row. The Latin `a` and the Cyrillic `а` are different characters that most fonts draw the same way. To your eye, `paypal` and `pаypal` are the same word. To the tool they are not, and it marks it. This is also how fake website addresses and lookalike usernames work, which is a reason to check a suspicious link by comparing it with the real one instead of squinting at it.
 
-Follow these simple steps:
-
-### Step 1: Open an Online Text Comparison Tool
-
-Visit the [TextDiff text compare tool](/).
-
-The tool should provide two text fields where you can enter the content you want to compare.
-
-### Step 2: Paste the First Text
-
-Copy your original content and paste it into the first text field.
-
-### Step 3: Paste the Second Text
-
-Copy the updated content and paste it into the second field.
-
-### Step 4: Run the Comparison
-
-Click Compare to analyze both versions.
-
-The result should highlight the differences between the two texts.
-
-### Step 5: Review the Highlighted Changes
-
-Look for added, removed, and unchanged content.
-
-You can use the results to understand exactly how the second version differs from the first.
+The zero-width space is even harder to believe. It takes up no room at all. We put one inside the word "invoice" and the tool reported the word as changed. Because it also splits the word, the count showed one word removed and two added, which is a clue that something strange has happened to a word that looks whole.
 
 <figure>
-  <img src="/images/blog/text-comparison-workflow.svg" alt="Four-step workflow: paste the original text, paste the updated text, click Compare, then review the highlighted changes." width="1200" height="400" loading="lazy" decoding="async" />
-  <figcaption>The whole process takes four quick steps.</figcaption>
+  <img src="/images/blog/hidden-differences.svg" alt="Four cards showing a curly apostrophe, a Cyrillic a, a double space and a capital letter. All are flagged by default. Two can be hidden by an option and two cannot." width="1200" height="520" loading="lazy" decoding="async" />
+  <figcaption>Every one of these is flagged by default. Only some can be switched off.</figcaption>
 </figure>
 
-## Different Ways to Compare Two Texts
+## The three options, and what each one can hide
 
-There are several ways to compare text.
+The table's last column is the part to keep in mind.
 
-### 1. Line-by-Line Comparison
+- **Ignore whitespace** removes the double space and non-breaking space differences. It is useful when text was re-wrapped by an email or a chat app. It is risky when the spacing is the thing you want to check.
+- **Ignore capitalization** treats `Hello` and `hello` as equal. Fine for prose, wrong for passwords, file names or code, where case is part of the meaning.
+- **Ignore blank lines** skips added or removed empty lines.
 
-Line comparison checks the content one line at a time.
+The safe habit is to run the first comparison with everything off. If the result is a sea of red because of spacing, turn on the relevant option, and then read the result knowing what you have chosen not to see.
 
-It is useful for:
+## Why you sometimes see "removed" and "added" instead of "changed"
 
-- Reports.
-- Notes.
-- Long documents.
-- Website content.
-- Configuration files.
+When a paragraph is moved, the tool cannot tell that it has moved. We tried a three-line text where one line moved from second place to last. The result was 1 line removed and 1 line added, with 2 lines unchanged.
 
-### 2. Word-Level Comparison
+So when you find a red block and a matching green block somewhere else, compare their text before you conclude that something was rewritten. It may only have changed places.
 
-Word comparison identifies individual words that have been added or removed.
+## Picking line, word or character comparison
 
-For example:
+The **Compare by** menu changes how much detail you see.
 
-Original: The website is simple and fast.
-
-Updated: The website is clean and fast.
-
-The word "simple" has been replaced with "clean".
-
-### 3. Character-Level Comparison
-
-Character comparison identifies small changes within words.
-
-It is useful for finding:
-
-- Spelling changes.
-- Punctuation changes.
-- Missing characters.
-- Small text corrections.
-
-## Common Situations Where Text Comparison Helps
-
-### Reviewing Edited Articles
-
-Writers and editors can compare an original article with an updated version to identify revisions.
-
-### Checking Business Documents
-
-Professionals can review changes in proposals, reports, and other documents.
-
-### Comparing Website Content
-
-Website owners can compare old and updated page content before publishing changes.
-
-### Reviewing Code or Configuration Text
-
-Developers can compare two versions of text-based configuration files or code snippets.
-
-For more detailed code changes, a dedicated [code comparison mode](/code-compare) can be useful.
-
-## Tips for Accurate Text Comparison
-
-- Always paste the correct versions.
-- Keep the original version separate from the updated version.
-- Use line comparison for large documents.
-- Use word-level comparison for sentence edits.
-- Check whitespace and capitalization settings when results look different than expected.
-- Review the final output instead of automatically accepting every change.
+- **Word** works for most writing. It highlights the changed words inside a line.
+- **Character** highlights single letters. Use it when the words look the same, as in the lookalike examples above, or when you are checking an ID, a number or a spelling.
+- **Line only** marks whole lines without detail. Use it on long text to see which paragraphs changed first.
 
 ## Frequently Asked Questions
 
-### How can I find differences between two texts?
+### How do I find the difference between two texts?
 
-Paste both versions into an online text comparison tool and run the comparison. The tool can highlight added, removed, and unchanged content.
+Paste one text into Original Text and the other into Changed Text, then press Compare. Red marks what is only in the first, and green marks what is only in the second. Use the Character setting when the words look the same.
 
-### Can I compare two paragraphs?
+### Why does the tool show a difference when both texts look identical?
 
-Yes. You can paste two paragraphs into the comparison fields and review the differences.
+Usually because of a character you cannot see or tell apart: a curly apostrophe, a lookalike letter from another alphabet, a double space, a non-breaking space or a zero-width character. Switch to character-level comparison to see exactly where it sits.
 
-### Can I compare two documents without downloading software?
+### Can it find differences in capital letters?
 
-Yes. Browser-based comparison tools allow you to compare text directly online.
+Yes. By default, `Hello` and `hello` are different. Tick Ignore capitalization if you want them treated as the same. Leave it off for passwords, file names and code, where capital letters matter.
 
-### What does a text diff mean?
+### Does it show text that was only moved?
 
-A text diff is a comparison showing the differences between two versions of text, including additions and removals.
+It shows moved text as a removed line in one place and an added line in the other. It does not label it as a move. If you see two matching blocks of red and green, read them to confirm whether it is only a change of position.
 
-### Can I compare code snippets too?
+### Can I find differences between two texts without sending them to a server?
 
-Yes, if the tool supports code comparison. A dedicated code mode can make it easier to review changes in source code.
+Yes. TextDiff runs in your browser, so what you paste is not uploaded. That keeps private drafts and notes on your own device. Follow your employer's rules if the text belongs to your work.
 
-## Conclusion
-
-Finding differences between two texts does not have to be complicated. Instead of manually reading both versions, use a comparison tool to highlight changes and review them quickly.
-
-Try the free [TextDiff text compare tool](/) to find differences between your text versions.
+Got two texts that look the same? Paste them into the [compare tool](/) and let it check the characters for you.
