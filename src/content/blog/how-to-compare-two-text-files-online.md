@@ -20,7 +20,7 @@ That is the job a text comparison tool does well. It reads both versions for you
 
 ## Compare two files in four steps
 
-1. Open the [TextDiff text compare tool](/).
+1. Open the [GoTextDiff text compare tool](/).
 2. Paste the old version into the left box (Original) and the new one into the right box (Changed).
 3. Press **Compare**.
 4. Read the result. Red marks what was removed or replaced, green marks what was added.
@@ -107,7 +107,7 @@ And it is only as good as what you paste. If you copy the wrong version into one
 
 ### Can I compare two text files online for free?
 
-Yes. TextDiff is free and needs no account. Paste the original and the changed text, press Compare, and the added and removed parts are highlighted.
+Yes. GoTextDiff is free and needs no account. Paste the original and the changed text, press Compare, and the added and removed parts are highlighted.
 
 ### Do I need to install anything?
 
