@@ -381,7 +381,7 @@ function init(root) {
 
   /* ---------- actions ---------- */
   function currentExport() {
-    const title = mode === 'code' ? 'Code Compare results' : 'TextDiff results';
+    const title = mode === 'code' ? 'Code Compare results' : 'GoTextDiff results';
     return toUnifiedText(state.result, { title, date: new Date().toISOString() });
   }
 

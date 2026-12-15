@@ -20,7 +20,7 @@ This page is about both kinds of difference: the ones you could find with patien
 
 ## The straightforward way
 
-1. Open the [TextDiff text compare tool](/).
+1. Open the [GoTextDiff text compare tool](/).
 2. Paste the first text into **Original Text** and the second into **Changed Text**.
 3. Press **Compare**.
 4. Red is only in the original, green is only in the changed text. Everything else is the same.
@@ -98,6 +98,6 @@ It shows moved text as a removed line in one place and an added line in the othe
 
 ### Can I find differences between two texts without sending them to a server?
 
-Yes. TextDiff runs in your browser, so what you paste is not uploaded. That keeps private drafts and notes on your own device. Follow your employer's rules if the text belongs to your work.
+Yes. GoTextDiff runs in your browser, so what you paste is not uploaded. That keeps private drafts and notes on your own device. Follow your employer's rules if the text belongs to your work.
 
 Got two texts that look the same? Paste them into the [compare tool](/) and let it check the characters for you.
