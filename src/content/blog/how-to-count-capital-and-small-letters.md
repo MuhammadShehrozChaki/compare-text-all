@@ -9,7 +9,7 @@ image: "/images/blog/count-capital-and-small-letters.svg"
 imageAlt: "The words Hello World drawn as letter tiles, with the two capital letters in purple and the eight small letters in pale grey, next to the totals 2 and 8"
 ogImage: "/images/og/count-capital-and-small-letters.png"
 related:
-  - how-to-compare-python-code-online
+  - how-to-count-characters-in-text
   - how-to-find-differences-between-two-texts
 ---
 
