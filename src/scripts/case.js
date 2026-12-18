@@ -44,8 +44,6 @@ function initCase(root) {
   const input = root.querySelector('[data-input]');
   const counts = root.querySelector('[data-counts]');
   const status = root.querySelector('[data-status]');
-  const turkish = root.querySelector('[data-turkish]');
-  const acronyms = root.querySelector('[data-acronyms]');
   const rows = { text: root.querySelector('[data-row="text"]'), code: root.querySelector('[data-row="code"]') };
   const btn = (name) => root.querySelector(`[data-action="${name}"]`);
   const undoBtn = btn('undo');
@@ -71,7 +69,7 @@ function initCase(root) {
       input.focus();
       return;
     }
-    const o = { turkish: turkish.checked, keepAcronyms: acronyms.checked };
+    const o = {};
     const prev = last && last.out === input.value ? last.c : null;
     const next = c.fn(prepareSource(c, prev, input.value, o), o);
     const changed = next !== input.value;

@@ -462,5 +462,4 @@ html, body { overflow-x: clip; }
 .case-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
 .case-btn:active { transform: translateY(1px); }
 .case-row[data-row="code"] .case-btn { font-family: var(--mono); font-size: .86rem; font-weight: 500; background: var(--surface); }
-.case-options { margin-top: 12px; }
 .case-status { margin: 10px 2px 0; min-height: 1.4em; font-size: .9rem; }

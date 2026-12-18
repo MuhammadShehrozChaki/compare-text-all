@@ -14,7 +14,6 @@ const faqs = [
   { question: 'How do I change the case of my text?', answer: 'Type or paste your text into the box and click a case such as UPPER CASE, Title Case or snake_case. The text in the box changes right away. Press Copy to take the result, or Undo to go back one step.' },
   { question: 'What is the difference between title case and capitalizing each word?', answer: 'Capitalize Each Word makes the first letter of every word a capital. Title Case does the same but keeps small words such as of, the and to in small letters, unless they are the first or last word of a line.' },
   { question: 'Why does my text get longer when I make it uppercase?', answer: 'Some letters have no single capital. The German ß becomes SS, so straße turns into STRASSE and the text gains a character. This is normal and follows the Unicode rules your browser uses.' },
-  { question: 'How do I get a dotted İ in Turkish?', answer: 'Tick Turkish letters. In Turkish, the capital of i is İ and the small form of I is ı. Without the option the tool uses the default rules, which give I for i, so istanbul becomes ISTANBUL instead of İSTANBUL.' },
   { question: 'How are camelCase and snake_case made from normal text?', answer: 'The tool splits each line into words at spaces, hyphens, underscores, dots and capital letters, then joins them in the style you picked. Every line is converted on its own, so you can paste a list of names.' },
   { question: 'Is my text uploaded?', answer: 'No. The conversion runs in your browser and the text you type is not sent to a server.' },
 ];
@@ -48,11 +47,6 @@ const faqs = [
         <div class="case-row" data-row="code"></div>
       </div>
 
-      <fieldset class="options case-options">
-        <legend>Options</legend>
-        <label class="check"><input type="checkbox" data-acronyms /> Keep ALL-CAPS words (such as NASA)</label>
-        <label class="check"><input type="checkbox" data-turkish /> Turkish letters (i → İ, I → ı)</label>
-      </fieldset>
       <p class="case-status muted" data-status aria-live="polite"></p>
     </section>
 
@@ -66,10 +60,9 @@ const faqs = [
       <h2>Good to know</h2>
       <ul>
         <li><strong>Title Case</strong> keeps small words such as a, an, and, of, the and to in small letters, except the first and last word of each line. It does not follow one particular style guide, so check headlines that need to match a house style.</li>
-        <li><strong>Sentence case</strong> makes the first word of each sentence and each line a capital and the rest small. It cannot know which words are names, so check names and the word “I”. Tick <em>Keep ALL-CAPS words</em> to protect acronyms.</li>
+        <li><strong>Sentence case</strong> makes the first word of each sentence and each line a capital and the rest small. It cannot know which words are names, so check names and the word “I”.</li>
         <li><strong>You can chain cases.</strong> Going from CONSTANT_CASE or kebab-case to Sentence case turns the names back into plain words. camelCase and PascalCase mark word breaks only with capitals, so after UPPER CASE or lower case those breaks are gone and a programming case cannot bring them back. Use <strong>Undo</strong> to step back.</li>
         <li><strong>Upper case can change the length.</strong> The German ß becomes SS, so <code>straße</code> becomes <code>STRASSE</code>.</li>
-        <li><strong>Turkish has its own i.</strong> Tick <em>Turkish letters</em> to get <code>İSTANBUL</code> instead of <code>ISTANBUL</code>.</li>
       </ul>
       <p>To count capital and small letters in a text, use the <a href="/alphabet-checker">Alphabet Checker</a>. For worked examples of the cases above, read <a href="/blog/how-to-count-capital-and-small-letters">how to count capital and small letters in any text</a>.</p>
       <h2>How it works</h2>
