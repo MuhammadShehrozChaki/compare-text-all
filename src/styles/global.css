@@ -452,7 +452,13 @@ html, body { overflow-x: clip; }
 .field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 1px; box-shadow: none; }
 
 /* Case Converter */
-.case-editor { height: clamp(460px, 68vh, 780px); min-height: 340px; font-size: .9rem; line-height: 1.5; }
+/* Fit the whole tool on one screen: the box takes whatever height is left under the header and heading. */
+.hero-compact { padding: 12px 0 10px; }
+.hero-compact h1 { font-size: 1.6rem; margin-bottom: .2em; }
+.hero-compact .hero-desc { font-size: .95rem; margin-bottom: 0; }
+.tool[data-tool="case"] { --case-chrome: 420px; }
+.tool[data-tool="case"] .case-editor { height: clamp(220px, calc(100vh - var(--case-chrome)), 800px); font-size: .9rem; line-height: 1.5; }
+@supports (height: 100svh) { .tool[data-tool="case"] .case-editor { height: clamp(220px, calc(100svh - var(--case-chrome)), 800px); } }
 .case-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; padding: 6px 8px; border-top: 1px solid var(--border); background: var(--surface); border-radius: 0 0 var(--radius) var(--radius); }
 .case-icons { display: flex; flex-wrap: wrap; gap: 5px; }
 .case-bar .btn { font-size: .8rem; padding: 5px 10px; }
