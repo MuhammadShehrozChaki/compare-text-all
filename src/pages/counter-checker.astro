@@ -4,13 +4,15 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import RelatedTools from '../components/RelatedTools.astro';
 import { breadcrumbLd, faqLd, webAppLd } from '../lib/seo';
 
-const title = 'Character and Letter Counter – Count Letters, Words, Lines';
-const description = 'Count characters with and without spaces, letters, words and lines in any text, or count how many times a number or letter appears. Free and instant.';
+const title = 'Character and Letter Counter – How Many Characters Is This?';
+const description = 'How many characters is this text? Count characters with and without spaces, letters, words and lines, or how often a letter appears. Free and instant.';
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Counter Checker', href: '/counter-checker' },
 ];
 const faqs = [
+  { question: 'How many characters is this text?', answer: 'Paste or type the text into the box and read the Characters card. It updates as you type. Spaces are included in that number, and the Characters (no spaces) card leaves them out. An emoji or a flag counts as one character, the way you see it.' },
+  { question: 'Is this a letter counter or a character checker?', answer: 'Both. The Characters cards count everything in the text, and the Letters card counts only letters, so you can use the same page as a letter counter for names, essays and posts, or as a character checker for limits.' },
   { question: 'What can the Counter Checker count?', answer: 'It counts the characters in your text, with and without spaces, plus letters, words and lines. You can also enter any number, character or word to count how many times it appears.' },
   { question: 'How do I count the letters in a text?', answer: 'Paste the text into the box. The Letters total counts only letters, so spaces, digits and punctuation are left out. To count one letter, such as e, type it into the “Count a specific number or character” box.' },
   { question: 'What is the difference between characters and letters?', answer: 'Characters include everything you type: letters, digits, spaces and symbols. Letters are only the alphabetic characters, such as a to z, in any language.' },
