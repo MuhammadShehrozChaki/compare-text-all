@@ -452,15 +452,15 @@ html, body { overflow-x: clip; }
 .field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 1px; box-shadow: none; }
 
 /* Case Converter */
+.case-editor { height: clamp(240px, 38vh, 380px); }
+.case-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px 10px; border-top: 1px solid var(--border); background: var(--surface); border-radius: 0 0 var(--radius) var(--radius); }
+.case-icons { display: flex; flex-wrap: wrap; gap: 6px; }
+.case-counts { margin: 0; font-size: .86rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.case-rows { display: grid; gap: 8px; margin-top: 12px; }
+.case-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.case-btn { appearance: none; font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; padding: 9px 14px; border-radius: 9px; border: 1px solid var(--border-strong); background: #fff; color: var(--text); }
+.case-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+.case-btn:active { transform: translateY(1px); }
+.case-row[data-row="code"] .case-btn { font-family: var(--mono); font-size: .86rem; font-weight: 500; background: var(--surface); }
 .case-options { margin-top: 12px; }
-.case-meta { margin: 10px 2px 0; font-size: .86rem; }
-.case-heading { margin: 26px 0 10px; font-size: 1.15rem; }
-.case-sub { margin: -4px 0 10px; font-size: .9rem; }
-.case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-.case-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
-.case-head { padding: 9px 14px; border-bottom: 1px solid var(--border); background: var(--surface); border-radius: var(--radius) var(--radius) 0 0; }
-.case-name { margin: 0; font-size: .92rem; font-weight: 700; }
-.case-out { flex: 1; min-height: 72px; max-height: 150px; overflow: auto; padding: 10px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; line-height: 1.5; }
-.case-out.is-sample { color: var(--muted); }
-.case-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--border); }
-.case-note { margin: 2px 0 0; font-size: .76rem; color: var(--muted); }
+.case-status { margin: 10px 2px 0; min-height: 1.4em; font-size: .9rem; }

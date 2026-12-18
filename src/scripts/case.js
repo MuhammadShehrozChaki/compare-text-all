@@ -1,8 +1,5 @@
 import { CASES } from '../lib/case.js';
 
-const SAMPLE = 'the quick brown fox jumps over the lazy dog';
-const PREVIEW_LIMIT = 600;
-
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -41,77 +38,96 @@ function flash(btn, label) {
   btn._t = setTimeout(() => (btn.textContent = original), 1500);
 }
 
+const MAX_HISTORY = 50;
+
 function initCase(root) {
   const input = root.querySelector('[data-input]');
-  const clearBtn = root.querySelector('[data-clear]');
+  const counts = root.querySelector('[data-counts]');
+  const status = root.querySelector('[data-status]');
   const turkish = root.querySelector('[data-turkish]');
   const acronyms = root.querySelector('[data-acronyms]');
-  const meta = root.querySelector('[data-meta]');
-  const grids = { text: root.querySelector('[data-grid="text"]'), code: root.querySelector('[data-grid="code"]') };
+  const rows = { text: root.querySelector('[data-row="text"]'), code: root.querySelector('[data-row="code"]') };
+  const btn = (name) => root.querySelector(`[data-action="${name}"]`);
+  const undoBtn = btn('undo');
+  const history = [];
 
-  const cards = CASES.map((c) => {
-    const card = el('article', 'case-card');
-    const head = el('div', 'case-head');
-    head.append(el('h3', 'case-name', c.name));
-    if (c.note) head.append(el('p', 'case-note', c.note));
-    const out = el('div', 'case-out');
-    out.setAttribute('dir', 'auto');
-    const foot = el('div', 'case-foot');
-    const copy = el('button', 'btn btn-sm', 'Copy');
-    copy.type = 'button';
-    const use = el('button', 'btn btn-sm btn-ghost', 'Use as input');
-    use.type = 'button';
-    foot.append(copy, use);
-    card.append(head, out, foot);
-    grids[c.group].append(card);
-
-    let full = '';
-    copy.addEventListener('click', async () => flash(copy, (await copyText(full)) ? 'Copied!' : 'Press Ctrl+C'));
-    use.addEventListener('click', () => {
-      input.value = full;
-      input.focus();
-      update();
-    });
-    return {
-      c,
-      render(text, opts, isSample) {
-        full = isSample ? '' : c.fn(text, opts);
-        const shown = isSample ? c.fn(SAMPLE, opts) : full;
-        out.classList.toggle('is-sample', isSample);
-        out.textContent = shown.length > PREVIEW_LIMIT ? shown.slice(0, PREVIEW_LIMIT) + '…' : shown;
-        copy.disabled = isSample;
-        use.disabled = isSample;
-        card.classList.toggle('is-truncated', !isSample && shown.length > PREVIEW_LIMIT);
-        copy.title = !isSample && shown.length > PREVIEW_LIMIT ? 'Copies the full result, not only the preview' : '';
-      },
-    };
-  });
-
-  function update() {
-    const text = input.value;
-    const isSample = text.trim() === '';
-    clearBtn.hidden = text === '';
-    const opts = { turkish: turkish.checked, keepAcronyms: acronyms.checked };
-    for (const card of cards) card.render(text, opts, isSample);
-    if (isSample) {
-      meta.textContent = 'Showing a sample. Type or paste your own text above and every case updates at once.';
-    } else {
-      const words = text.trim().split(/\s+/).length;
-      const long = text.length > PREVIEW_LIMIT ? ` Long results are previewed here; Copy always copies the full text.` : '';
-      meta.textContent = `${text.length.toLocaleString()} ${text.length === 1 ? "character" : "characters"}, ${words.toLocaleString()} ${words === 1 ? "word" : "words"}.${long}`;
-    }
+  function updateCounts() {
+    const t = input.value;
+    const words = t.trim() ? t.trim().split(/\s+/).length : 0;
+    const lines = t === '' ? 0 : t.split(/\r\n|\r|\n/).length;
+    counts.textContent = `Characters: ${t.length.toLocaleString()} | Words: ${words.toLocaleString()} | Lines: ${lines.toLocaleString()}`;
+    undoBtn.disabled = history.length === 0;
   }
 
-  input.addEventListener('input', update);
-  turkish.addEventListener('change', update);
-  acronyms.addEventListener('change', update);
-  clearBtn.addEventListener('click', (e) => {
+  function say(msg) {
+    status.textContent = msg;
+  }
+
+  function apply(c) {
+    if (input.value === '') {
+      say('Type or paste some text first, then click a case.');
+      input.focus();
+      return;
+    }
+    const next = c.fn(input.value, { turkish: turkish.checked, keepAcronyms: acronyms.checked });
+    const changed = next !== input.value;
+    if (changed) {
+      history.push(input.value);
+      if (history.length > MAX_HISTORY) history.shift();
+      input.value = next;
+    }
+    say(changed ? `Converted to ${c.name}.` : `Nothing changed: the text is already in ${c.name}.`);
+    updateCounts();
+  }
+
+  for (const c of CASES) {
+    const b = el('button', 'case-btn', c.name);
+    b.type = 'button';
+    if (c.note) b.title = c.note;
+    b.addEventListener('click', () => apply(c));
+    rows[c.group].append(b);
+  }
+
+  input.addEventListener('input', () => {
+    history.length = 0;
+    say('');
+    updateCounts();
+  });
+
+  btn('copy').addEventListener('click', async (e) => {
+    if (input.value === '') return say('Nothing to copy yet.');
+    flash(e.currentTarget, (await copyText(input.value)) ? 'Copied!' : 'Press Ctrl+C');
+  });
+
+  btn('download').addEventListener('click', () => {
+    if (input.value === '') return say('Nothing to download yet.');
+    const url = URL.createObjectURL(new Blob([input.value], { type: 'text/plain;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'text.txt';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  undoBtn.addEventListener('click', () => {
+    if (!history.length) return;
+    input.value = history.pop();
+    say('Undone.');
+    updateCounts();
+  });
+
+  btn('clear').addEventListener('click', (e) => {
+    if (input.value !== '') history.push(input.value);
     input.value = '';
-    update();
+    say('');
+    updateCounts();
     input.focus();
     flash(e.currentTarget, 'Cleared!');
   });
-  update();
+
+  updateCounts();
 }
 
 document.querySelectorAll('[data-tool="case"]').forEach(initCase);

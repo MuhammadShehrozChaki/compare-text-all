@@ -5,13 +5,13 @@ import RelatedTools from '../components/RelatedTools.astro';
 import { breadcrumbLd, faqLd, webAppLd } from '../lib/seo';
 
 const title = 'Case Converter – UPPER, lower, Title, Sentence, camelCase';
-const description = 'Convert text to uppercase, lowercase, title case, sentence case, camelCase, snake_case and more. See every case at once and copy the one you need. Free.';
+const description = 'Convert text to uppercase, lowercase, title case, sentence case, camelCase, snake_case and more with one click. Copy, download or undo. Free.';
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Case Converter', href: '/case-converter' },
 ];
 const faqs = [
-  { question: 'How do I change the case of my text?', answer: 'Type or paste your text into the box. Every case appears below at once, from UPPER CASE to snake_case. Press Copy on the one you want, or press Use as input to convert the result again.' },
+  { question: 'How do I change the case of my text?', answer: 'Type or paste your text into the box and click a case such as UPPER CASE, Title Case or snake_case. The text in the box changes right away. Press Copy to take the result, or Undo to go back one step.' },
   { question: 'What is the difference between title case and capitalizing each word?', answer: 'Capitalize Each Word makes the first letter of every word a capital. Title Case does the same but keeps small words such as of, the and to in small letters, unless they are the first or last word of a line.' },
   { question: 'Why does my text get longer when I make it uppercase?', answer: 'Some letters have no single capital. The German ß becomes SS, so straße turns into STRASSE and the text gains a character. This is normal and follows the Unicode rules your browser uses.' },
   { question: 'How do I get a dotted İ in Turkish?', answer: 'Tick Turkish letters. In Turkish, the capital of i is İ and the small form of I is ı. Without the option the tool uses the default rules, which give I for i, so istanbul becomes ISTANBUL instead of İSTANBUL.' },
@@ -24,17 +24,28 @@ const faqs = [
   <div class="container">
     <Breadcrumbs items={crumbs} />
     <section class="hero">
-      <h1>Case Converter: See Every Case at Once</h1>
-      <p class="hero-desc">Type or paste your text and get upper case, lower case, title case, sentence case and the programming cases side by side. Copy the one you need.</p>
+      <h1>Case Converter: Change the Case of Any Text</h1>
+      <p class="hero-desc">Type or paste your text, then click a case. The text in the box changes right away, and you can copy it, download it or undo it.</p>
     </section>
 
     <section class="tool" data-tool="case" aria-label="Case converter">
       <div class="panel">
-        <div class="panel-head">
-          <label for="case-input" class="panel-title">Your Text</label>
-          <button type="button" class="btn btn-ghost btn-sm" data-clear hidden>Clear</button>
+        <label for="case-input" class="sr-only">Your text</label>
+        <textarea id="case-input" class="editor case-editor" dir="auto" data-input placeholder="Type or paste your text here" spellcheck="false" autocomplete="off"></textarea>
+        <div class="case-bar">
+          <div class="case-icons" role="group" aria-label="Text actions">
+            <button type="button" class="btn btn-sm" data-action="copy">Copy</button>
+            <button type="button" class="btn btn-sm" data-action="download">Download</button>
+            <button type="button" class="btn btn-sm" data-action="undo" disabled>Undo</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-action="clear">Clear</button>
+          </div>
+          <p class="case-counts" data-counts aria-live="polite">Characters: 0 | Words: 0 | Lines: 0</p>
         </div>
-        <textarea id="case-input" class="editor" dir="auto" data-input placeholder="Type or paste your text here" spellcheck="false" autocomplete="off"></textarea>
+      </div>
+
+      <div class="case-rows" role="group" aria-label="Choose a case">
+        <div class="case-row" data-row="text"></div>
+        <div class="case-row" data-row="code"></div>
       </div>
 
       <fieldset class="options case-options">
@@ -42,22 +53,15 @@ const faqs = [
         <label class="check"><input type="checkbox" data-acronyms /> Keep ALL-CAPS words (such as NASA)</label>
         <label class="check"><input type="checkbox" data-turkish /> Turkish letters (i → İ, I → ı)</label>
       </fieldset>
-      <p class="case-meta muted" data-meta aria-live="polite"></p>
-
-      <h2 class="case-heading">Text cases</h2>
-      <div class="case-grid" data-grid="text"></div>
-
-      <h2 class="case-heading">Programming cases</h2>
-      <p class="muted case-sub">Each line is converted on its own, so you can paste a list of names.</p>
-      <div class="case-grid" data-grid="code"></div>
+      <p class="case-status muted" data-status aria-live="polite"></p>
     </section>
 
     <section class="section prose" aria-labelledby="case-how">
       <h2 id="case-how">How to convert the case of a text</h2>
       <ol>
-        <li>Type or paste your text into the box. Until you do, the cards show a sample sentence.</li>
-        <li>Find the case you want in the Text cases or Programming cases cards.</li>
-        <li>Press <strong>Copy</strong>. To convert the result again, for example to turn a sentence into a snake_case name, press <strong>Use as input</strong>.</li>
+        <li>Type or paste your text into the box.</li>
+        <li>Click the case you want. The text in the box changes right away. The first row has the text cases and the second row the programming cases.</li>
+        <li>Press <strong>Copy</strong> or <strong>Download</strong>. If you picked the wrong case, press <strong>Undo</strong>; you can also click another case to convert the result again.</li>
       </ol>
       <h2>Good to know</h2>
       <ul>
