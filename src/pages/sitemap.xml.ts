@@ -4,7 +4,7 @@ import { SITE_CONFIGURED, absUrl } from '../config';
 
 export const GET: APIRoute = async () => {
   const posts = await getPosts();
-  const staticPages = ['/', '/code-compare', '/alphabet-checker', '/counter-checker', '/blog', '/about', '/contact', '/privacy-policy', '/terms-of-use'];
+  const staticPages = ['/', '/code-compare', '/alphabet-checker', '/counter-checker', '/case-converter', '/blog', '/about', '/contact', '/privacy-policy', '/terms-of-use'];
   const urls: { loc: string; lastmod?: string }[] = !SITE_CONFIGURED ? [] : [
     ...staticPages.map((p) => ({ loc: absUrl(p) })),
     ...posts.map((p) => ({

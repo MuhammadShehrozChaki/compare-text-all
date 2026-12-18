@@ -319,7 +319,7 @@ mark { color: inherit; border-radius: 3px; padding: 0 1px; }
 .gutter-mirror { position: absolute; top: 0; left: 0; visibility: hidden; pointer-events: none; white-space: pre-wrap; overflow-wrap: break-word; padding: 0; margin: 0; }
 
 /* Anchor target sits below the sticky header */
-.tool { scroll-margin-top: 72px; }
+.tool { scroll-margin-top: calc(var(--header-h, 130px) + 12px); }
 
 @media (max-width: 760px) { .main-nav a { padding: 7px 10px; font-size: .9rem; } }
 
@@ -450,3 +450,23 @@ html, body { overflow-x: clip; }
 .stat-value, .toc-title, .footer-title, .facts dt { font-weight: 600; }
 .panel-count, .stat-value, .stat-label, .stat-detail { font-variant-numeric: tabular-nums; }
 .field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 1px; box-shadow: none; }
+
+/* Case Converter */
+/* Fit the whole tool on one screen: the box takes whatever height is left under the header and heading. */
+.hero-compact { padding: 12px 0 10px; }
+.hero-compact h1 { font-size: 1.6rem; margin-bottom: .2em; }
+.hero-compact .hero-desc { font-size: .95rem; margin-bottom: 0; }
+.tool[data-tool="case"] { --case-chrome: 420px; }
+.tool[data-tool="case"] .case-editor { height: clamp(220px, calc(100vh - var(--case-chrome)), 800px); font-size: .9rem; line-height: 1.5; }
+@supports (height: 100svh) { .tool[data-tool="case"] .case-editor { height: clamp(220px, calc(100svh - var(--case-chrome)), 800px); } }
+.case-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; padding: 6px 8px; border-top: 1px solid var(--border); background: var(--surface); border-radius: 0 0 var(--radius) var(--radius); }
+.case-icons { display: flex; flex-wrap: wrap; gap: 5px; }
+.case-bar .btn { font-size: .8rem; padding: 5px 10px; }
+.case-counts { margin: 0; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.case-rows { display: grid; gap: 6px; margin-top: 10px; }
+.case-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.case-btn { flex: 1 1 auto; text-align: center; appearance: none; font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: #fff; color: var(--text); }
+.case-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+.case-btn:active { transform: translateY(1px); }
+.case-row[data-row="code"] .case-btn { font-family: var(--mono); font-size: .78rem; font-weight: 500; background: var(--surface); }
+.case-status { margin: 8px 2px 0; min-height: 1.4em; font-size: .85rem; }
