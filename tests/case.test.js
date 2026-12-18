@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   toUpper, toLower, toTitle, toSentence, capitalizeEach, toAlternating, toInverse,
-  toCamel, toPascal, toSnake, toConstant, toKebab, splitWords, CASES,
+  toCamel, toPascal, toSnake, toConstant, toKebab, splitWords, CASES, codeToWords, prepareSource,
 } from '../src/lib/case.js';
 
 test('upper and lower', () => {
@@ -92,4 +92,71 @@ test('empty input never throws', () => {
 test('every case is idempotent-safe on a mixed text', () => {
   const sample = 'Héllo wörld! ÇA va? 😀 İstanbul 42';
   for (const c of CASES) assert.equal(typeof c.fn(sample), 'string');
+});
+
+// What one click does in the page: the case is applied to the source prepared from the previous case.
+const byId = Object.fromEntries(CASES.map((c) => [c.id, c]));
+const click = (prev, id, text, o = {}) => byId[id].fn(prepareSource(byId[id], prev, text, o), o);
+
+test('pasted code names become words again in Title, Sentence and Capitalize', () => {
+  assert.equal(toSentence('MUHAMMAD_SHEHROZ_CHAKI'), 'Muhammad shehroz chaki');
+  assert.equal(toTitle('muhammad_shehroz_chaki'), 'Muhammad Shehroz Chaki');
+  assert.equal(capitalizeEach('muhammad-shehroz-chaki'), 'Muhammad Shehroz Chaki');
+  assert.equal(toSentence('theQuickBrownFox'), 'The quick brown fox');
+  assert.equal(codeToWords('one_two\nthree-four-five'), 'one two\nthree four five');
+});
+
+test('normal prose is not mistaken for a code name', () => {
+  assert.equal(toSentence('a well-known fact'), 'A well-known fact');
+  assert.equal(toSentence('iPhone'), 'Iphone');
+  assert.equal(toTitle('state-of-the-art design'), 'State-of-the-Art Design');
+});
+
+test('every case after every case: no leftover separators, no broken words', () => {
+  const seed = 'muhammad shehroz chaki';
+  const expected = {
+    title: 'Muhammad Shehroz Chaki',
+    sentence: 'Muhammad shehroz chaki',
+    capitalize: 'Muhammad Shehroz Chaki',
+    camel: 'muhammadShehrozChaki',
+    pascal: 'MuhammadShehrozChaki',
+    snake: 'muhammad_shehroz_chaki',
+    constant: 'MUHAMMAD_SHEHROZ_CHAKI',
+    kebab: 'muhammad-shehroz-chaki',
+    lower: 'muhammad shehroz chaki',
+    upper: 'MUHAMMAD SHEHROZ CHAKI',
+  };
+  for (const a of CASES) {
+    const first = a.fn(seed);
+    for (const b of CASES) {
+      const got = click(a, b.id, first);
+      if (b.id in expected) {
+        // upper and lower keep the separators the first click made, so compare the letters only
+        const norm = b.id === 'upper' || b.id === 'lower' ? (x) => x.replace(/[ _-]/g, '') : (x) => x;
+        assert.equal(norm(got), norm(expected[b.id]), a.name + ' -> ' + b.name);
+      } else {
+        // alternating / inverse: letters must still spell the same words
+        assert.equal(got.replace(/[ _-]/g, '').toLowerCase(), 'muhammadshehrozchaki', a.name + ' -> ' + b.name);
+      }
+    }
+  }
+});
+
+test('three-click chains, one line each, with punctuation', () => {
+  const seed = 'The lord of the rings. NASA is great!';
+  for (const a of CASES) for (const b of CASES) for (const c of CASES) {
+    const one = a.fn(seed);
+    const two = byId[b.id].fn(prepareSource(byId[b.id], a, one));
+    const three = byId[c.id].fn(prepareSource(byId[c.id], b, two));
+    // camelCase / PascalCase keep their word breaks only in the capitals, so UPPER, lower, aLtErNaTiNg and iNVERSE erase them for good.
+    const boundariesLost = ['camel', 'pascal'].includes(a.id) && ['upper', 'lower', 'alternating', 'inverse'].includes(b.id);
+    if (!boundariesLost && ['camel', 'pascal', 'snake', 'constant', 'kebab'].includes(c.id)) {
+      assert.equal(three, c.fn('the lord of the rings nasa is great'), a.id + '>' + b.id + '>' + c.id);
+    }
+  }
+});
+
+test('typing or pasting (no previous case) leaves the text untouched', () => {
+  assert.equal(prepareSource(byId.sentence, null, 'A_b'), 'A_b');
+  assert.equal(click(null, 'upper', 'abc'), 'ABC');
 });
