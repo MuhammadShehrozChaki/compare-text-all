@@ -98,6 +98,11 @@ const robots = !SITE_CONFIGURED ? 'noindex, nofollow' : noindex ? 'noindex, foll
     <script is:inline>
       (function () {
         var root = document.documentElement;
+        // Keep anchor targets (such as /#tool) below the sticky header, whatever its height.
+        var header = document.querySelector('.site-header');
+        function setHeaderHeight() { if (header) root.style.setProperty('--header-h', header.offsetHeight + 'px'); }
+        setHeaderHeight();
+        window.addEventListener('resize', setHeaderHeight);
         function clear() {
           root.classList.remove('is-navigating');
           document.querySelectorAll('a.is-pending').forEach(function (a) { a.classList.remove('is-pending'); });
