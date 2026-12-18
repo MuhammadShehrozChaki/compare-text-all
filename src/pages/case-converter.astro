@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+import { breadcrumbLd, faqLd, webAppLd } from '../lib/seo';
+
+const title = 'Case Converter – UPPER, lower, Title, Sentence, camelCase';
+const description = 'Convert text to uppercase, lowercase, title case, sentence case, camelCase, snake_case and more. See every case at once and copy the one you need. Free.';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Case Converter', href: '/case-converter' },
+];
+const faqs = [
+  { question: 'How do I change the case of my text?', answer: 'Type or paste your text into the box. Every case appears below at once, from UPPER CASE to snake_case. Press Copy on the one you want, or press Use as input to convert the result again.' },
+  { question: 'What is the difference between title case and capitalizing each word?', answer: 'Capitalize Each Word makes the first letter of every word a capital. Title Case does the same but keeps small words such as of, the and to in small letters, unless they are the first or last word of a line.' },
+  { question: 'Why does my text get longer when I make it uppercase?', answer: 'Some letters have no single capital. The German ß becomes SS, so straße turns into STRASSE and the text gains a character. This is normal and follows the Unicode rules your browser uses.' },
+  { question: 'How do I get a dotted İ in Turkish?', answer: 'Tick Turkish letters. In Turkish, the capital of i is İ and the small form of I is ı. Without the option the tool uses the default rules, which give I for i, so istanbul becomes ISTANBUL instead of İSTANBUL.' },
+  { question: 'How are camelCase and snake_case made from normal text?', answer: 'The tool splits each line into words at spaces, hyphens, underscores, dots and capital letters, then joins them in the style you picked. Every line is converted on its own, so you can paste a list of names.' },
+  { question: 'Is my text uploaded?', answer: 'No. The conversion runs in your browser and the text you type is not sent to a server.' },
+];
+---
+
+<BaseLayout title={title} description={description} path="/case-converter" jsonLd={[breadcrumbLd(crumbs), webAppLd({ name: 'Case Converter', path: '/case-converter', description }), faqLd(faqs)]}>
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+    <section class="hero">
+      <h1>Case Converter: See Every Case at Once</h1>
+      <p class="hero-desc">Type or paste your text and get upper case, lower case, title case, sentence case and the programming cases side by side. Copy the one you need.</p>
+    </section>
+
+    <section class="tool" data-tool="case" aria-label="Case converter">
+      <div class="panel">
+        <div class="panel-head">
+          <label for="case-input" class="panel-title">Your Text</label>
+          <button type="button" class="btn btn-ghost btn-sm" data-clear hidden>Clear</button>
+        </div>
+        <textarea id="case-input" class="editor" dir="auto" data-input placeholder="Type or paste your text here" spellcheck="false" autocomplete="off"></textarea>
+      </div>
+
+      <fieldset class="options case-options">
+        <legend>Options</legend>
+        <label class="check"><input type="checkbox" data-acronyms /> Keep ALL-CAPS words (such as NASA)</label>
+        <label class="check"><input type="checkbox" data-turkish /> Turkish letters (i → İ, I → ı)</label>
+      </fieldset>
+      <p class="case-meta muted" data-meta aria-live="polite"></p>
+
+      <h2 class="case-heading">Text cases</h2>
+      <div class="case-grid" data-grid="text"></div>
+
+      <h2 class="case-heading">Programming cases</h2>
+      <p class="muted case-sub">Each line is converted on its own, so you can paste a list of names.</p>
+      <div class="case-grid" data-grid="code"></div>
+    </section>
+
+    <section class="section prose" aria-labelledby="case-how">
+      <h2 id="case-how">How to convert the case of a text</h2>
+      <ol>
+        <li>Type or paste your text into the box. Until you do, the cards show a sample sentence.</li>
+        <li>Find the case you want in the Text cases or Programming cases cards.</li>
+        <li>Press <strong>Copy</strong>. To convert the result again, for example to turn a sentence into a snake_case name, press <strong>Use as input</strong>.</li>
+      </ol>
+      <h2>Good to know</h2>
+      <ul>
+        <li><strong>Title Case</strong> keeps small words such as a, an, and, of, the and to in small letters, except the first and last word of each line. It does not follow one particular style guide, so check headlines that need to match a house style.</li>
+        <li><strong>Sentence case</strong> makes the first word of each sentence and each line a capital and the rest small. It cannot know which words are names, so check names and the word “I”. Tick <em>Keep ALL-CAPS words</em> to protect acronyms.</li>
+        <li><strong>Upper case can change the length.</strong> The German ß becomes SS, so <code>straße</code> becomes <code>STRASSE</code>.</li>
+        <li><strong>Turkish has its own i.</strong> Tick <em>Turkish letters</em> to get <code>İSTANBUL</code> instead of <code>ISTANBUL</code>.</li>
+      </ul>
+      <p>To count capital and small letters in a text, use the <a href="/alphabet-checker">Alphabet Checker</a>. For worked examples of the cases above, read <a href="/blog/how-to-count-capital-and-small-letters">how to count capital and small letters in any text</a>.</p>
+      <h2>How it works</h2>
+      <p>The conversion uses your browser’s built-in Unicode case rules, so accented letters and other alphabets are handled, and scripts without capital letters, such as Urdu or Arabic, are left as they are. Everything runs on your device as you type, and nothing is uploaded.</p>
+    </section>
+
+    <section class="section prose" aria-labelledby="case-faq">
+      <h2 id="case-faq">Case Converter FAQ</h2>
+      <div class="faq">
+        {faqs.map((f) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}
+      </div>
+    </section>
+    <RelatedTools current="/case-converter" />
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/case.js';
+</script>

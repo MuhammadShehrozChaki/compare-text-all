@@ -450,3 +450,17 @@ html, body { overflow-x: clip; }
 .stat-value, .toc-title, .footer-title, .facts dt { font-weight: 600; }
 .panel-count, .stat-value, .stat-label, .stat-detail { font-variant-numeric: tabular-nums; }
 .field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 1px; box-shadow: none; }
+
+/* Case Converter */
+.case-options { margin-top: 12px; }
+.case-meta { margin: 10px 2px 0; font-size: .86rem; }
+.case-heading { margin: 26px 0 10px; font-size: 1.15rem; }
+.case-sub { margin: -4px 0 10px; font-size: .9rem; }
+.case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.case-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+.case-head { padding: 9px 14px; border-bottom: 1px solid var(--border); background: var(--surface); border-radius: var(--radius) var(--radius) 0 0; }
+.case-name { margin: 0; font-size: .92rem; font-weight: 700; }
+.case-out { flex: 1; min-height: 72px; max-height: 150px; overflow: auto; padding: 10px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .95rem; line-height: 1.5; }
+.case-out.is-sample { color: var(--muted); }
+.case-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--border); }
+.case-note { margin: 2px 0 0; font-size: .76rem; color: var(--muted); }

@@ -12,7 +12,7 @@ export const GET: APIRoute = async () => {
   const body = [
     `# ${SITE_NAME}`,
     '',
-    '> Free online tools to compare two texts or code snippets and see what was added, removed or changed, plus a letter case checker and a character counter. Everything runs in the browser.',
+    '> Free online tools to compare two texts or code snippets and see what was added, removed or changed, plus a letter case checker, a case converter and a character counter. Everything runs in the browser.',
     '',
     `${SITE_NAME} (gotextdiff.com) needs no sign-up. The text you paste is processed in your browser and is not uploaded to a server.`,
     '',
@@ -22,6 +22,7 @@ export const GET: APIRoute = async () => {
     link('Code Compare', '/code-compare', 'Compare two versions of code (JavaScript, Python, JSON, HTML, CSS, SQL and more) with line numbers and changed lines highlighted.'),
     link('Alphabet Case Checker', '/alphabet-checker', 'Count capital (uppercase) and small (lowercase) letters in any text, with a letter-by-letter breakdown.'),
     link('Character Counter', '/counter-checker', 'Count characters with and without spaces, or count how many times a number or character appears.'),
+    link('Case Converter', '/case-converter', 'Convert text to upper case, lower case, title case, sentence case, camelCase, snake_case and more, with every case shown at once.'),
     '',
     '## Guides',
     '',

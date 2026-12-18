@@ -31,6 +31,7 @@ export const NAV = [
   { label: 'Code Compare', href: '/code-compare' },
   { label: 'Alphabet Checker', href: '/alphabet-checker' },
   { label: 'Counter Checker', href: '/counter-checker' },
+  { label: 'Case Converter', href: '/case-converter' },
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
 ];
