@@ -20,6 +20,8 @@ function initAlphabet(root) {
   const input = root.querySelector('[data-input]');
   const stats = root.querySelector('[data-stats]');
   const verdict = root.querySelector('[data-verdict]');
+  const breakdownBox = root.querySelector('[data-breakdown-box]');
+  const breakdown = root.querySelector('[data-breakdown]');
 
   const labels = {
     upper: 'Your text is all CAPITAL letters.',
@@ -42,6 +44,23 @@ function initAlphabet(root) {
       card('Spaces', a.spaces),
       card('Symbols', a.symbols),
     );
+
+    // Letters A to Z that appear at least once, with the capital and small count of each.
+    const items = [];
+    for (let i = 0; i < 26; i++) {
+      const up = a.upperAZ[i];
+      const low = a.lowerAZ[i];
+      if (!up && !low) continue;
+      const li = document.createElement('li');
+      const name = document.createElement('strong');
+      name.textContent = String.fromCharCode(65 + i) + String.fromCharCode(97 + i);
+      const counts = document.createElement('span');
+      counts.textContent = `${String.fromCharCode(65 + i)} ${up} · ${String.fromCharCode(97 + i)} ${low}`;
+      li.append(name, counts);
+      items.push(li);
+    }
+    breakdown.replaceChildren(...items);
+    breakdownBox.hidden = items.length === 0;
   }
 
   input.addEventListener('input', update);

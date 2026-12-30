@@ -12,6 +12,7 @@ const crumbs = [
 ];
 const faqs = [
   { question: 'What does the Alphabet Checker count?', answer: 'It counts capital letters (A–Z) and small letters (a–z) in the text you enter, plus digits, spaces and symbols.' },
+  { question: 'How do I count the capital letters in a text?', answer: 'Paste the text into the box. The Capital letters (A–Z) card shows how many capital (uppercase) letters it has, and the Small letters (a–z) card shows how many small (lowercase) ones. Digits are counted separately, so they never add to the capital count. The letter-by-letter breakdown shows how many times each capital letter appears.' },
   { question: 'How can I tell a capital I from a small l?', answer: 'Paste the characters into the box. A capital I is counted as a capital letter, a small l as a small letter and the digit 1 as a digit, so the cards show which is which. For example, Il1 gives 1 capital letter, 1 small letter and 1 digit.' },
   { question: 'Is my text uploaded?', answer: 'No. The counting happens in your browser and your text is not sent to a server.' },
   { question: 'Does it work with letters from other languages?', answer: 'Yes. Capital and small letters from other alphabets are included in the totals.' },
@@ -36,6 +37,10 @@ const faqs = [
       </div>
       <p class="summary verdict" data-verdict></p>
       <div class="stats" data-stats></div>
+      <div class="find-box" data-breakdown-box hidden>
+        <h2 class="panel-title letter-h">Letter by letter</h2>
+        <ul class="letter-grid" data-breakdown aria-label="How often each letter appears"></ul>
+      </div>
     </section>
 
     <section class="section prose" aria-labelledby="alpha-how">

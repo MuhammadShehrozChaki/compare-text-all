@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+import { breadcrumbLd, faqLd, webAppLd } from '../lib/seo';
+
+const title = 'Word Counter – Count Words, Characters and Reading Time';
+const description = 'Count words, characters, sentences and paragraphs as you type. See reading time, your most repeated words, and X, SMS and meta description limits. Free.';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Word Counter', href: '/word-counter' },
+];
+const faqs = [
+  { question: 'How do I count the words in a text?', answer: 'Type or paste the text into the box. The Words card updates as you type, and so do the characters, sentences, paragraphs and reading time. Nothing needs to be submitted.' },
+  { question: 'How does this tool count a word?', answer: 'A word is a run of text between spaces, the same way word processors count it. So “state-of-the-art” and “don’t” are one word each, and a number such as 3.14 is one word. A dash on its own is not a word. Chinese, Japanese and Thai have no spaces between words, so the browser’s own word rules are used for them.' },
+  { question: 'How is the reading time worked out?', answer: 'Reading time assumes about 238 words per minute, a typical silent reading speed for adults, and speaking time assumes 150 words per minute. They are estimates: slow, technical or difficult text takes longer, and a trained speaker can go faster.' },
+  { question: 'How are sentences and paragraphs counted?', answer: 'A sentence ends at a full stop, question mark, exclamation mark or line break, so “3.14” is not split. It is an estimate: abbreviations such as “Dr.” or “e.g.” are counted as the end of a sentence. Every non-empty line counts as a paragraph, as when you press Enter in a word processor.' },
+  { question: 'What does the repeated words list show?', answer: 'It lists the words you use most, with how many times each appears and what share of all words that is. Common English words such as “the” and “and” are skipped unless you untick the box, and a word must appear at least twice to be listed. There is no ideal percentage. Use the list to spot a word you lean on too much, and write for your reader rather than for a number.' },
+  { question: 'What is the difference between the Word Counter and the Counter Checker?', answer: 'The Word Counter is for writing: words, sentences, reading time and length limits. The Counter Checker is for counting inside a text: letters, digits, and how many times a particular number, character or word appears.' },
+  { question: 'Is my text uploaded?', answer: 'No. Everything is counted in your browser and your text is not sent to a server.' },
+];
+---
+
+<BaseLayout title={title} description={description} path="/word-counter" jsonLd={[breadcrumbLd(crumbs), webAppLd({ name: 'Word Counter', path: '/word-counter', description }), faqLd(faqs)]}>
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+    <section class="hero">
+      <h1>Word Counter: Count Words, Characters and Reading Time</h1>
+      <p class="hero-desc">Type or paste your text to count words, characters, sentences and paragraphs, and see how long it takes to read.</p>
+    </section>
+
+    <section class="tool" data-tool="words" aria-label="Word counter">
+      <div class="panel">
+        <div class="panel-head">
+          <label for="words-input" class="panel-title">Your Text</label>
+          <button type="button" class="btn btn-ghost btn-sm" data-clear hidden>Clear</button>
+        </div>
+        <textarea id="words-input" class="editor" dir="auto" data-input placeholder="Type or paste your text here" spellcheck="false" autocomplete="off"></textarea>
+      </div>
+
+      <div class="stats" data-stats></div>
+
+      <div class="word-grid">
+        <div class="find-box">
+          <h2 class="panel-title word-h">Words you use most</h2>
+          <label class="check"><input type="checkbox" data-ignore-common checked /> Skip common words (the, and, of…)</label>
+          <table class="kw-table" data-keywords-table hidden>
+            <thead><tr><th scope="col">Word</th><th scope="col">Times</th><th scope="col">Share of words</th></tr></thead>
+            <tbody data-keywords></tbody>
+          </table>
+          <p class="muted" data-keywords-empty aria-live="polite">Type or paste some text to see the words you use most.</p>
+        </div>
+        <div class="find-box">
+          <h2 class="panel-title word-h">Length limits</h2>
+          <ul class="limit-list" data-limits></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prose" aria-labelledby="words-how">
+      <h2 id="words-how">How to count words in a text</h2>
+      <ol>
+        <li>Type or paste your text into the box. The totals update as you type.</li>
+        <li>Read the Words, Characters, Sentences and Paragraphs cards, and the reading and speaking time.</li>
+        <li>Check the length limits to see how much room is left for a post, a text message or a meta description.</li>
+        <li>Look at <em>Words you use most</em> to find a word you repeat too often.</li>
+      </ol>
+      <h2>Good to know</h2>
+      <ul>
+        <li><strong>Words are counted by spaces.</strong> “Well-known” is one word and “well known” is two. Other counters can differ by a few words on text with many dashes or slashes.</li>
+        <li><strong>The limits count characters the way a person sees them,</strong> so an emoji counts once. Some services count differently: X treats every link as a fixed length and counts emoji in its own way, so its own counter can differ slightly. Check there before you post something near the limit.</li>
+        <li><strong>A single SMS holds 160 standard letters.</strong> A message with an emoji or a non-Latin script such as Urdu or Arabic is sent in a different encoding that fits only 70 characters, so it may be split into several messages.</li>
+        <li><strong>Meta description and page title lengths are guides, not rules.</strong> Google cuts titles and descriptions by their width in pixels, so a text with wide letters may be shortened a little earlier.</li>
+      </ul>
+      <p>To count letters, digits or how often one word appears, use the <a href="/counter-checker">Counter Checker</a>. To see why a character count can differ between tools, read <a href="/blog/how-to-count-characters-in-text">how to count characters in text</a>. To change the case of what you wrote, use the <a href="/case-converter">Case Converter</a>.</p>
+      <h2>How it works</h2>
+      <p>The text is analysed in your browser as you type, and nothing is uploaded. Reading time uses 238 words per minute and speaking time uses 150 words per minute, both rounded to the nearest second.</p>
+    </section>
+
+    <section class="section prose" aria-labelledby="words-faq">
+      <h2 id="words-faq">Word Counter FAQ</h2>
+      <div class="faq">
+        {faqs.map((f) => (<details><summary>{f.question}</summary><p>{f.answer}</p></details>))}
+      </div>
+    </section>
+    <RelatedTools current="/word-counter" />
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/words.js';
+</script>
