@@ -470,3 +470,26 @@ html, body { overflow-x: clip; }
 .case-btn:active { transform: translateY(1px); }
 .case-row[data-row="code"] .case-btn { font-family: var(--mono); font-size: .78rem; font-weight: 500; background: var(--surface); }
 .case-status { margin: 8px 2px 0; min-height: 1.4em; font-size: .85rem; }
+
+/* Word Counter */
+.word-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 12px; }
+.word-grid .find-box { margin-top: 0; }
+.word-h { margin: 0 0 8px; font-size: 1rem; }
+.kw-table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: .9rem; }
+.kw-table th, .kw-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+.kw-table th { font-size: .78rem; font-weight: 600; color: var(--muted); }
+.kw-table td:nth-child(n+2), .kw-table th:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
+.limit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.limit-list li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; font-size: .88rem; }
+.limit-bar { grid-column: 1 / -1; grid-row: 2; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.limit-fill { display: block; height: 100%; width: 0; background: var(--accent); }
+.limit-note { grid-column: 2; grid-row: 1; font-variant-numeric: tabular-nums; color: var(--muted); }
+.limit-list li.is-over .limit-fill { background: #d64545; }
+.limit-list li.is-over .limit-note { color: #b42318; font-weight: 600; }
+
+/* Alphabet Checker: letter by letter */
+.letter-h { margin: 0 0 8px; font-size: 1rem; }
+.letter-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+.letter-grid li { display: flex; flex-direction: column; gap: 2px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-size: .85rem; }
+.letter-grid strong { font-size: 1rem; }
+.letter-grid span { color: var(--muted); font-variant-numeric: tabular-nums; }
